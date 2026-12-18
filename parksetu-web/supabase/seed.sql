@@ -7,22 +7,22 @@ with inserted_places as (
   insert into places (name, area, main_road, lat, lng, lane_type, parking_allowed, legal_status, source, note)
   values
     -- Sitabuldi (5 places)
-    ('Sitabuldi Multi-Level Parking (MLCP)', 'Sitabuldi', 'Sitabuldi Main Road', 21.1466, 79.0868, 'side_lane', true, 'notified', 'NMC / Nagpur Smart City', 'Automated facility; ~240 two-wheelers & 22 cars.'),
-    ('Super Market Side Lane', 'Sitabuldi', 'Sitabuldi Main Road', 21.1472, 79.0861, 'side_lane', true, 'notified', 'Nagpur Traffic Police notification', 'Wide side lane feeding Sitabuldi Main Road near Super Market.'),
-    ('Variety Square Connector Lane', 'Sitabuldi', 'Central Avenue / Variety Sq', 21.1479, 79.0849, 'side_lane', true, 'no_sign_seen', 'Field survey', 'Quiet connector off Variety Square; check shopfront clearance.'),
-    ('Munje Square By-lane', 'Sitabuldi', 'Wardha Road / Munje Sq', 21.1469, 79.0897, 'side_lane', true, 'no_sign_seen', 'Field survey', 'Short side lane near Munje Square; mostly 2W friendly.'),
+    ('Sitabuldi Multi-Level Parking (MLCP)', 'Sitabuldi', 'Sitabuldi Main Road', 21.1466, 79.0868, 'side_lane', true, 'notified', 'NMC / Nagpur Traffic Police notification', 'Automated facility on Sitabuldi Main Road; ~240 two-wheelers & 22 cars.'),
+    ('Super Market Side Lane', 'Sitabuldi', 'Sitabuldi Main Road', 21.1472, 79.0861, 'side_lane', true, 'notified', 'Nagpur Traffic Police notification', 'Side lane on police-notified Sitabuldi Main Road stretch near Super Market.'),
+    ('Variety Square Connector Lane', 'Sitabuldi', 'Central Avenue / Variety Sq', 21.1479, 79.0849, 'side_lane', true, 'unverified', 'Needs site check', 'Pending on-site verification.'),
+    ('Munje Square By-lane', 'Sitabuldi', 'Wardha Road / Munje Sq', 21.1469, 79.0897, 'side_lane', true, 'unverified', 'Needs site check', 'Pending on-site verification.'),
     ('Jhansi Rani Sq Unverified Alley', 'Sitabuldi', 'Jhansi Rani Square', 21.1491, 79.0820, 'side_lane', true, 'unverified', 'Needs site check', 'Hidden from map until verified on site.'),
 
     -- Dharampeth (4 places)
-    ('Gokulpeth Market Side Lane', 'Dharampeth', 'West High Court Road', 21.1432, 79.0604, 'side_lane', true, 'notified', 'NMC Parking Zone list', 'Marked bay near Gokulpeth Market entrance.'),
-    ('Zenda Chowk Inner Lane', 'Dharampeth', 'North Ambazari Road', 21.1419, 79.0628, 'side_lane', true, 'no_sign_seen', 'Field survey', 'Shaded residential-commercial lane; parallel parking possible.'),
-    ('Shankar Nagar Sq Feeder Lane', 'Dharampeth', 'Shankar Nagar Main Road', 21.1394, 79.0611, 'side_lane', true, 'no_sign_seen', 'Field survey', 'Good overflow lane 90m off Shankar Nagar Square.'),
-    ('Coffee House Square Back Lane', 'Dharampeth', 'WHC Road', 21.1445, 79.0641, 'side_lane', true, 'notified', 'Nagpur Traffic Police', 'Designated 2W/4W side-lane pocket.'),
+    ('Gokulpeth Market Side Lane', 'Dharampeth', 'West High Court Road', 21.1432, 79.0604, 'side_lane', true, 'unverified', 'Needs site check', 'Pending on-site verification.'),
+    ('Zenda Chowk Inner Lane', 'Dharampeth', 'North Ambazari Road', 21.1419, 79.0628, 'side_lane', true, 'unverified', 'Needs site check', 'Pending on-site verification.'),
+    ('Shankar Nagar Sq Feeder Lane', 'Dharampeth', 'Shankar Nagar Sq to Laxmi Bhuvan Chowk', 21.1394, 79.0611, 'side_lane', true, 'notified', 'Nagpur Traffic Police notification', 'On police-notified Shankar Nagar Square to Laxmi Bhuvan Chowk stretch.'),
+    ('Coffee House Square Back Lane', 'Dharampeth', 'WHC Road', 21.1445, 79.0641, 'side_lane', true, 'unverified', 'Needs site check', 'Pending on-site verification.'),
 
     -- Sadar (3 places)
-    ('Mount Road Side Pocket', 'Sadar', 'Mount Road', 21.1588, 79.0809, 'side_lane', true, 'notified', 'NMC / Traffic Police', 'Legal side-lane pocket behind Mount Road shops.'),
-    ('Residency Road Lane (Near Liberty)', 'Sadar', 'Residency Road', 21.1572, 79.0785, 'side_lane', true, 'no_sign_seen', 'Field survey', 'Wide enough for 2W & compact 4W; no no-parking sign seen.'),
-    ('Kingsway Hospital Approach Lane', 'Sadar', 'Kingsway Road', 21.1559, 79.0836, 'side_lane', true, 'no_sign_seen', 'Field survey', 'Kept grey in seed data so you can see "No recent reports" state.')
+    ('Mount Road Side Pocket', 'Sadar', 'Mount Road', 21.1588, 79.0809, 'side_lane', true, 'unverified', 'Needs site check', 'Pending on-site verification.'),
+    ('Residency Road Lane (Near Liberty)', 'Sadar', 'Residency Road', 21.1572, 79.0785, 'side_lane', true, 'unverified', 'Needs site check', 'Pending on-site verification.'),
+    ('Kingsway Hospital Approach Lane', 'Sadar', 'Kingsway Road', 21.1559, 79.0836, 'side_lane', true, 'unverified', 'Needs site check', 'Pending on-site verification.')
   returning id, name
 )
 -- Insert 30 reports across 10 active places (leaving Kingsway Approach Lane grey, and Jhansi Rani Alley unverified)
