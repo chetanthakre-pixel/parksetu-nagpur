@@ -72,18 +72,47 @@ body {
 
 .top-actions {
   display: flex;
+  align-items: center;
   gap: 6px;
   flex-shrink: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  border: 1.5px solid #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.lang-btn {
+  background: #000000;
+  color: #ffffff;
+  border: 0;
+  border-right: 1px solid #ffffff;
+  padding: 6px 8px;
+  min-height: 34px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lang-btn:last-child {
+  border-right: 0;
+}
+
+.lang-btn.active {
+  background: #ffffff;
+  color: #000000;
 }
 
 .icon-btn {
   background: #ffffff;
   color: #000000;
-  border: 2px solid #ffffff;
+  border: 1.5px solid #ffffff;
   border-radius: 6px;
-  padding: 6px 10px;
+  padding: 6px 9px;
   min-height: 36px;
-  min-width: 36px;
+  min-width: 34px;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;

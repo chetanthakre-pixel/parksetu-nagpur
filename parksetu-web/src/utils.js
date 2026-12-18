@@ -1,3 +1,5 @@
+import { TRANSLATIONS } from './i18n.js';
+
 const EARTH_RADIUS_M = 6371000;
 
 export function haversineMeters(lat1, lng1, lat2, lng2) {
@@ -42,39 +44,40 @@ export function findNearestAvailable(places, userLat, userLng, limit = 3) {
     .slice(0, limit);
 }
 
-export function formatMinutesAgo(isoTimestamp, nowMs = Date.now()) {
+export function formatMinutesAgo(isoTimestamp, lang = 'en', nowMs = Date.now()) {
   if (!isoTimestamp) return null;
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
   const diffMin = Math.max(0, Math.round((nowMs - new Date(isoTimestamp).getTime()) / 60000));
-  if (diffMin < 1) return 'just now / अभी';
-  return `${diffMin} min ago / ${diffMin} मिनट पहले`;
+  if (diffMin < 1) return t.justNow;
+  return t.minAgo(diffMin);
 }
 
-export function getLegalChipText(legalStatus) {
-  if (legalStatus === 'notified') {
-    return 'Police-notified / पुलिस अधिसूचित';
-  }
-  return 'No sign seen, check on site / कोई बोर्ड नहीं दिखा, मौके पर जांचें';
+export function getLegalChipText(legalStatus, lang = 'en') {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  return legalStatus === 'notified' ? t.legalNotified : t.legalNoSign;
 }
 
-export function getStatusLabel(color) {
+export function getStatusLabel(color, lang = 'en') {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
   switch (color) {
     case 'green':
-      return 'Space for both / दोनों के लिए जगह';
+      return t.statusGreen;
     case 'yellow':
-      return 'Only two-wheeler / सिर्फ दोपहिया';
+      return t.statusYellow;
     case 'red':
-      return 'No space / जगह नहीं';
+      return t.statusRed;
     default:
-      return 'No recent info / हाल की जानकारी नहीं';
+      return t.statusGrey;
   }
 }
 
-export function friendlyReportError(error) {
+export function friendlyReportError(error, lang = 'en') {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
   const msg = String(error?.message || error?.details || '');
   if (msg.toLowerCase().includes('wait before reporting')) {
-    return 'You already reported this lane in the last 10 minutes. Please try again shortly. / आपने पिछले 10 मिनट में इस लेन की रिपोर्ट की है। कृपया थोड़ी देर बाद प्रयास करें।';
+    return t.errCooldown;
   }
-  return 'Could not submit report. Please check your connection and try again. / रिपोर्ट सबमिट नहीं हो सकी। कृपया दोबारा प्रयास करें।';
+  return t.errGeneric;
 }
 
 export function getOrCreateDeviceId(storage = globalThis.localStorage) {

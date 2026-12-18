@@ -3,6 +3,7 @@ import 'leaflet/dist/leaflet.css';
 import './styles.css';
 import { createClient } from '@supabase/supabase-js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY, isConfigured } from './config.js';
+import { TRANSLATIONS, getSavedLang, saveLang } from './i18n.js';
 import {
   filterVisiblePlaces,
   findNearestAvailable,
@@ -26,9 +27,11 @@ const AREA_CENTERS = {
 const supabase = isConfigured() ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const deviceId = getOrCreateDeviceId();
 
+let currentLang = getSavedLang();
 let allPlaces = [];
 let activeArea = 'All';
 let selectedPlace = null;
+let nearestSnapshot = null; // { places, showDistance, subKey, areaLabel }
 let markersLayer = null;
 
 // DOM refs
@@ -41,6 +44,44 @@ const elToast = document.getElementById('toast');
 
 if (!supabase) {
   elConfigBanner.classList.remove('hidden');
+}
+
+function t() {
+  return TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+}
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  saveLang(lang);
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll('.lang-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+
+  const dict = t();
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n;
+    if (typeof dict[key] === 'string') {
+      el.textContent = dict[key];
+    }
+  });
+
+  // Re-render open dynamic views in the newly selected language
+  if (selectedPlace && elPlaceSheet.classList.contains('open')) {
+    openPlaceSheet(selectedPlace);
+  }
+  if (nearestSnapshot && elNearestSheet.classList.contains('open')) {
+    const sub = document.getElementById('nearest-sub');
+    if (nearestSnapshot.subKey === 'found') {
+      sub.textContent = dict.nearestFound;
+    } else if (nearestSnapshot.areaLabel) {
+      sub.textContent = `${nearestSnapshot.areaLabel}`;
+    } else {
+      sub.textContent = dict.nearestChooseArea;
+    }
+    renderNearestCards(nearestSnapshot.places, nearestSnapshot.showDistance);
+  }
 }
 
 // Initialize monochrome Leaflet map (CartoDB Positron)
@@ -84,28 +125,28 @@ function renderMarkers() {
 
 function openPlaceSheet(place) {
   selectedPlace = place;
+  const dict = t();
   document.getElementById('sheet-name').textContent = place.name;
-  document.getElementById('sheet-location').textContent = place.main_road
-    ? `${place.area} · Near ${place.main_road}`
-    : place.area;
+  document.getElementById('sheet-location').textContent = dict.nearRoad(place.area, place.main_road);
 
   const statusChip = document.getElementById('sheet-status-chip');
   const color = place.color || 'grey';
   statusChip.className = `status-chip ${color}`;
-  statusChip.textContent = getStatusLabel(color);
+  statusChip.textContent = getStatusLabel(color, currentLang);
 
-  document.getElementById('sheet-legal-chip').textContent = getLegalChipText(place.legal_status);
+  document.getElementById('sheet-legal-chip').textContent = getLegalChipText(
+    place.legal_status,
+    currentLang
+  );
 
   const count = Number(place.report_count || 0);
-  const ago = formatMinutesAgo(place.last_report_at);
+  const ago = formatMinutesAgo(place.last_report_at, currentLang);
   document.getElementById('sheet-meta').textContent =
-    count > 0 && ago
-      ? `Last confirmed ${ago} · ${count} report${count === 1 ? '' : 's'}`
-      : 'No recent reports / हाल की कोई रिपोर्ट नहीं';
+    count > 0 && ago ? dict.lastConfirmed(ago, count) : dict.noRecentReports;
 
   document.getElementById('sheet-parking-tag').textContent = place.parking_allowed
-    ? 'Legal parking: yes / वैध पार्किंग: हाँ'
-    : 'Legal parking: no / वैध पार्किंग: नहीं';
+    ? dict.legalYes
+    : dict.legalNo;
 
   const noteEl = document.getElementById('sheet-note');
   const noteParts = [place.note, place.source ? `Source: ${place.source}` : ''].filter(Boolean);
@@ -131,13 +172,12 @@ async function fetchPlaces() {
   if (!supabase) return;
   const { data, error } = await supabase.from('place_status').select('*').order('name');
   if (error) {
-    showToast('Could not load lanes / डेटा लोड नहीं हो सका');
+    showToast(t().toastLoadErr);
     return;
   }
   allPlaces = data || [];
   renderMarkers();
 
-  // Refresh open place sheet if visible
   if (selectedPlace && elPlaceSheet.classList.contains('open')) {
     const updated = allPlaces.find((p) => p.id === selectedPlace.id);
     if (updated && updated.legal_status !== 'unverified') {
@@ -185,15 +225,14 @@ async function submitReport(status) {
   btns.forEach((b) => (b.disabled = false));
 
   if (error) {
-    const msg = friendlyReportError(error);
-    feedback.textContent = msg;
+    feedback.textContent = friendlyReportError(error, currentLang);
     feedback.classList.remove('hidden');
     return;
   }
 
-  feedback.textContent = 'Thank you! Live map updated. / धन्यवाद! लाइव मैप अपडेट हो गया।';
+  feedback.textContent = t().thankYou;
   feedback.classList.remove('hidden');
-  showToast('Report saved! / रिपोर्ट सेव हो गई!');
+  showToast(t().toastSaved);
   await fetchPlaces();
 }
 
@@ -213,11 +252,11 @@ function getUserLocation() {
 
 function renderNearestCards(places, showDistance) {
   const list = document.getElementById('nearest-list');
+  const dict = t();
   list.innerHTML = '';
 
   if (!places.length) {
-    list.innerHTML =
-      '<p class="meta-line">No green or yellow lanes reported right now. / अभी कोई हरी या पीली लेन रिपोर्ट नहीं है।</p>';
+    list.innerHTML = `<p class="meta-line">${dict.noGreenYellow}</p>`;
     return;
   }
 
@@ -225,7 +264,7 @@ function renderNearestCards(places, showDistance) {
     const card = document.createElement('div');
     card.className = 'nearest-card';
     const distBadge = showDistance
-      ? `<span class="dist-badge">~${p.distanceMeters} m walk</span>`
+      ? `<span class="dist-badge">${dict.walkDist(p.distanceMeters)}</span>`
       : '';
     card.innerHTML = `
       <div class="nearest-head">
@@ -233,15 +272,15 @@ function renderNearestCards(places, showDistance) {
         ${distBadge}
       </div>
       <div class="chip-row">
-        <span class="status-chip ${p.color}">${getStatusLabel(p.color)}</span>
-        <span class="bw-chip">${getLegalChipText(p.legal_status)}</span>
+        <span class="status-chip ${p.color}">${getStatusLabel(p.color, currentLang)}</span>
+        <span class="bw-chip">${getLegalChipText(p.legal_status, currentLang)}</span>
       </div>
-      <p class="sheet-sub">${p.area}${p.main_road ? ` · Near ${p.main_road}` : ''}</p>
+      <p class="sheet-sub">${dict.nearRoad(p.area, p.main_road)}</p>
       <div class="nearest-actions">
         <a class="nav-btn" href="${googleMapsDirUrl(p.lat, p.lng)}" target="_blank" rel="noopener noreferrer">
-          Navigate / रास्ता देखें
+          ${dict.navigateShort}
         </a>
-        <button class="open-btn" type="button">Details / विवरण</button>
+        <button class="open-btn" type="button">${dict.detailsShort}</button>
       </div>
     `;
     card.querySelector('.open-btn').addEventListener('click', () => openPlaceSheet(p));
@@ -255,18 +294,21 @@ async function handleFindNearest() {
   const sub = document.getElementById('nearest-sub');
   const fallback = document.getElementById('area-fallback');
   const list = document.getElementById('nearest-list');
+  const dict = t();
 
   fallback.classList.add('hidden');
-  list.innerHTML = '<p class="meta-line">Finding your location... / लोकेशन खोजी जा रही है...</p>';
+  list.innerHTML = `<p class="meta-line">${dict.nearestSearching}</p>`;
   sub.textContent = '';
 
   try {
     const pos = await getUserLocation();
     const nearest = findNearestAvailable(allPlaces, pos.lat, pos.lng, 3);
-    sub.textContent = '3 nearest available lanes / पास की 3 खाली लेन';
+    nearestSnapshot = { places: nearest, showDistance: true, subKey: 'found', areaLabel: null };
+    sub.textContent = dict.nearestFound;
     renderNearestCards(nearest, true);
   } catch {
-    sub.textContent = 'Choose an area to see available lanes / उपलब्ध लेन देखने के लिए क्षेत्र चुनें';
+    nearestSnapshot = { places: [], showDistance: false, subKey: 'choose', areaLabel: null };
+    sub.textContent = dict.nearestChooseArea;
     fallback.classList.remove('hidden');
     list.innerHTML = '';
   }
@@ -277,17 +319,22 @@ async function handleParkedHere() {
     const pos = await getUserLocation();
     const nearest = findNearestPlace(allPlaces, pos.lat, pos.lng);
     if (!nearest) {
-      showToast('No verified lanes loaded yet / अभी कोई लेन लोड नहीं है');
+      showToast(t().toastNoLanes);
       return;
     }
     map.setView([nearest.lat, nearest.lng], 16);
     openPlaceSheet(nearest);
   } catch {
-    showToast('Tap your lane pin on the map to report / रिपोर्ट करने के लिए मैप पर पिन टैप करें');
+    showToast(t().toastTapPin);
   }
 }
 
-// Event Listeners
+// Language switcher
+document.querySelectorAll('.lang-btn').forEach((btn) => {
+  btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+});
+
+// Area filter
 document.querySelectorAll('.filter-chip').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-chip').forEach((b) => b.classList.remove('active'));
@@ -315,8 +362,10 @@ document.querySelectorAll('[data-fallback-area]').forEach((btn) => {
     const filtered = filterVisiblePlaces(allPlaces, area).filter(
       (p) => p.color === 'green' || p.color === 'yellow'
     );
-    document.getElementById('nearest-sub').textContent = `${area} — available lanes`;
-    renderNearestCards(filtered.slice(0, 3), false);
+    const slice = filtered.slice(0, 3);
+    nearestSnapshot = { places: slice, showDistance: false, subKey: 'area', areaLabel: area };
+    document.getElementById('nearest-sub').textContent = area;
+    renderNearestCards(slice, false);
   });
 });
 
@@ -337,6 +386,9 @@ document.getElementById('about-close').addEventListener('click', () =>
 document.getElementById('about-ok').addEventListener('click', () =>
   elAboutModal.classList.add('hidden')
 );
+
+// Apply initial language
+applyLanguage(currentLang);
 
 // Realtime subscription on reports table
 if (supabase) {

@@ -49,15 +49,18 @@ test('haversineMeters computes realistic Nagpur distances', () => {
   assert.ok(d > 60 && d < 140);
 });
 
-test('getLegalChipText maps legal_status values', () => {
-  assert.match(getLegalChipText('notified'), /Police-notified/);
-  assert.match(getLegalChipText('no_sign_seen'), /No sign seen, check on site/);
+test('getLegalChipText maps legal_status values across en/hi/mr', () => {
+  assert.equal(getLegalChipText('notified', 'en'), 'Police-notified');
+  assert.equal(getLegalChipText('no_sign_seen', 'en'), 'No sign seen, check on site');
+  assert.equal(getLegalChipText('notified', 'hi'), 'पुलिस अधिसूचित');
+  assert.equal(getLegalChipText('notified', 'mr'), 'पोलिस अधिसूचित');
 });
 
-test('friendlyReportError returns bilingual cooldown message on trigger error', () => {
-  const msg = friendlyReportError({ message: 'Please wait before reporting this place again' });
-  assert.match(msg, /10 minutes/);
-  assert.match(msg, /10 मिनट/);
+test('friendlyReportError returns cooldown message in en/hi/mr', () => {
+  const err = { message: 'Please wait before reporting this place again' };
+  assert.match(friendlyReportError(err, 'en'), /10 minutes/);
+  assert.match(friendlyReportError(err, 'hi'), /10 मिनट/);
+  assert.match(friendlyReportError(err, 'mr'), /10 मिनिटांत/);
 });
 
 test('getOrCreateDeviceId persists a generated ID in storage', () => {

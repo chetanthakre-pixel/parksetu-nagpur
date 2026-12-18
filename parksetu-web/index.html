@@ -4,17 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
-    <title>ParkSetu Nagpur · पार्कसेतु नागपुर</title>
+    <title>ParkSetu Nagpur</title>
   </head>
   <body>
     <header class="topbar">
       <div class="brand">
-        <h1>ParkSetu Nagpur <span class="hi">पार्कसेतु नागपुर</span></h1>
-        <p class="subtitle">Side-lane parking · साइड-लेन पार्किंग</p>
+        <h1 data-i18n="brandTitle">ParkSetu Nagpur</h1>
+        <p class="subtitle" data-i18n="subtitle">Side-lane parking</p>
       </div>
       <div class="top-actions">
-        <button id="btn-impact" class="icon-btn" type="button" aria-label="Impact stats">
-          Impact / प्रभाव
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="hi" type="button">हिं</button>
+          <button class="lang-btn" data-lang="mr" type="button">मरा</button>
+        </div>
+        <button id="btn-impact" class="icon-btn" type="button" data-i18n="impactBtn">
+          Impact
         </button>
         <button id="btn-about" class="icon-btn" type="button" aria-label="How it works">
           ?
@@ -28,30 +33,28 @@
     </div>
 
     <nav class="filter-bar" aria-label="Area filter">
-      <button class="filter-chip active" data-area="All" type="button">All / सभी</button>
-      <button class="filter-chip" data-area="Sitabuldi" type="button">Sitabuldi / सीताबर्डी</button>
-      <button class="filter-chip" data-area="Dharampeth" type="button">Dharampeth / धरमपेठ</button>
-      <button class="filter-chip" data-area="Sadar" type="button">Sadar / सदर</button>
+      <button class="filter-chip active" data-area="All" data-i18n="areaAll" type="button">All</button>
+      <button class="filter-chip" data-area="Sitabuldi" data-i18n="areaSitabuldi" type="button">Sitabuldi</button>
+      <button class="filter-chip" data-area="Dharampeth" data-i18n="areaDharampeth" type="button">Dharampeth</button>
+      <button class="filter-chip" data-area="Sadar" data-i18n="areaSadar" type="button">Sadar</button>
     </nav>
 
     <div class="legend" aria-label="Status legend">
-      <span class="legend-item"><i class="dot green"></i> 2W+4W / दोनों</span>
-      <span class="legend-item"><i class="dot yellow"></i> 2W only / सिर्फ 2W</span>
-      <span class="legend-item"><i class="dot red"></i> Full / जगह नहीं</span>
-      <span class="legend-item"><i class="dot grey"></i> No info / जानकारी नहीं</span>
+      <span class="legend-item"><i class="dot green"></i> <span data-i18n="legendGreen">2W+4W</span></span>
+      <span class="legend-item"><i class="dot yellow"></i> <span data-i18n="legendYellow">2W only</span></span>
+      <span class="legend-item"><i class="dot red"></i> <span data-i18n="legendRed">Full</span></span>
+      <span class="legend-item"><i class="dot grey"></i> <span data-i18n="legendGrey">No info</span></span>
     </div>
 
     <main class="map-wrap">
       <div id="map" aria-label="Nagpur side-lane parking map"></div>
 
       <div class="bottom-cta">
-        <button id="btn-parked-here" class="cta-primary" type="button">
+        <button id="btn-parked-here" class="cta-primary" type="button" data-i18n="parkedHereTitle">
           Parked here? Tell others in 1 tap
-          <span class="hi-block">यहाँ पार्क किया? 1 टैप में बताएं</span>
         </button>
-        <button id="btn-find-near" class="cta-secondary" type="button">
+        <button id="btn-find-near" class="cta-secondary" type="button" data-i18n="findNearTitle">
           Find free side lane near me
-          <span class="hi-block">पास की खाली साइड लेन खोजें</span>
         </button>
       </div>
     </main>
@@ -72,39 +75,39 @@
       <p id="sheet-meta" class="meta-line"></p>
       <p id="sheet-parking-tag" class="legal-line"></p>
       <p id="sheet-note" class="note-line"></p>
-      <p class="disclaimer">
-        Crowd-reported. Follow signs on site. · ड्राइवरों द्वारा रिपोर्ट किया गया। मौके पर साइन बोर्ड का पालन करें।
+      <p class="disclaimer" data-i18n="disclaimer">
+        Crowd-reported. Follow signs on site.
       </p>
 
       <div id="sheet-feedback" class="feedback hidden" role="status"></div>
 
-      <p class="report-prompt">Update live status / अभी की स्थिति बताएं:</p>
+      <p class="report-prompt" data-i18n="reportPrompt">Update live status:</p>
       <div class="report-grid">
         <button class="report-btn" data-status="both" type="button">
           <span class="dot green"></span>
           <span>
-            <strong>Space for both</strong>
-            <small>दोनों के लिए जगह (2W &amp; 4W)</small>
+            <strong data-i18n="btnBothTitle">Space for both</strong>
+            <small data-i18n="btnBothSub">2W &amp; 4W</small>
           </span>
         </button>
         <button class="report-btn" data-status="two_wheeler" type="button">
           <span class="dot yellow"></span>
           <span>
-            <strong>Only two-wheeler</strong>
-            <small>सिर्फ दोपहिया (या सीमित जगह)</small>
+            <strong data-i18n="btnTwoTitle">Only two-wheeler</strong>
+            <small data-i18n="btnTwoSub">Limited / 2W only</small>
           </span>
         </button>
         <button class="report-btn" data-status="full" type="button">
           <span class="dot red"></span>
           <span>
-            <strong>No space</strong>
-            <small>जगह नहीं (भरा हुआ)</small>
+            <strong data-i18n="btnFullTitle">No space</strong>
+            <small data-i18n="btnFullSub">Full</small>
           </span>
         </button>
       </div>
 
-      <a id="sheet-nav" class="nav-link" target="_blank" rel="noopener noreferrer">
-        Navigate in Google Maps / गूगल मैप्स में रास्ता देखें →
+      <a id="sheet-nav" class="nav-link" target="_blank" rel="noopener noreferrer" data-i18n="navGoogleMaps">
+        Navigate in Google Maps →
       </a>
     </section>
 
@@ -112,23 +115,23 @@
     <section id="nearest-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="nearest-title">
       <div class="sheet-handle" aria-hidden="true"></div>
       <button id="nearest-close" class="close-btn" type="button" aria-label="Close">×</button>
-      <h2 id="nearest-title">Nearest free side lanes / पास की खाली साइड लेन</h2>
+      <h2 id="nearest-title" data-i18n="nearestTitle">Nearest free side lanes</h2>
       <p id="nearest-sub" class="sheet-sub"></p>
 
       <div id="area-fallback" class="area-fallback hidden">
-        <p class="meta-line">
-          Location unavailable. Choose an area / लोकेशन उपलब्ध नहीं है, क्षेत्र चुनें:
+        <p class="meta-line" data-i18n="locationUnavailable">
+          Location unavailable. Choose an area:
         </p>
         <div class="fallback-btns">
-          <button class="bw-btn" data-fallback-area="Sitabuldi" type="button">Sitabuldi / सीताबर्डी</button>
-          <button class="bw-btn" data-fallback-area="Dharampeth" type="button">Dharampeth / धरमपेठ</button>
-          <button class="bw-btn" data-fallback-area="Sadar" type="button">Sadar / सदर</button>
+          <button class="bw-btn" data-fallback-area="Sitabuldi" data-i18n="areaSitabuldi" type="button">Sitabuldi</button>
+          <button class="bw-btn" data-fallback-area="Dharampeth" data-i18n="areaDharampeth" type="button">Dharampeth</button>
+          <button class="bw-btn" data-fallback-area="Sadar" data-i18n="areaSadar" type="button">Sadar</button>
         </div>
       </div>
 
       <div id="nearest-list" class="nearest-list"></div>
-      <p class="disclaimer">
-        Crowd-reported. Follow signs on site. · ड्राइवरों द्वारा रिपोर्ट किया गया। मौके पर साइन बोर्ड का पालन करें।
+      <p class="disclaimer" data-i18n="disclaimer">
+        Crowd-reported. Follow signs on site.
       </p>
     </section>
 
@@ -136,22 +139,22 @@
     <section id="impact-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="impact-title">
       <div class="modal-card">
         <button id="impact-close" class="close-btn" type="button" aria-label="Close">×</button>
-        <h2 id="impact-title">Live Impact / आज का प्रभाव</h2>
+        <h2 id="impact-title" data-i18n="impactTitle">Live Impact</h2>
         <div class="impact-grid">
           <div class="stat-box">
             <span id="stat-today" class="stat-num">—</span>
-            <span class="stat-label">Reports today<br /><small>आज की रिपोर्ट</small></span>
+            <span class="stat-label" data-i18n="impactToday">Reports today</span>
           </div>
           <div class="stat-box">
             <span id="stat-confirmed" class="stat-num">—</span>
-            <span class="stat-label">Lanes confirmed (45m)<br /><small>पिछले 45 मिनट में सक्रिय</small></span>
+            <span class="stat-label" data-i18n="impactConfirmed">Lanes confirmed (45m)</span>
           </div>
         </div>
         <p class="impact-note">
-          <strong>How a real pilot measures impact:</strong> Compare median time-to-park (GPS entry-to-stop)
-          and main-street double-parking counts before vs. after QR signboards are installed.
-          <br />
-          <small>वास्तविक पायलट में, QR बोर्ड लगने से पहले और बाद के पार्किंग खोजने के समय और मुख्य सड़क की भीड़ की तुलना की जाएगी।</small>
+          <strong data-i18n="impactNoteTitle">How a real pilot measures impact:</strong>
+          <span data-i18n="impactNoteBody">
+            Compare median time-to-park (GPS entry-to-stop) and main-street double-parking counts before vs. after QR signboards are installed.
+          </span>
         </p>
       </div>
     </section>
@@ -160,22 +163,22 @@
     <section id="about-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="about-title">
       <div class="modal-card">
         <button id="about-close" class="close-btn" type="button" aria-label="Close">×</button>
-        <h2 id="about-title">How ParkSetu Works / पार्कसेतु कैसे काम करता है</h2>
+        <h2 id="about-title" data-i18n="aboutTitle">How ParkSetu Works</h2>
         <ol class="about-lines">
           <li>
-            <strong>1. Check live lane colours:</strong> Green = 2W+4W space, Yellow = 2W/limited, Red = full.
-            <br /><small>रंग देखें: हरा = दोनों के लिए, पीला = सिर्फ 2W, लाल = भरा हुआ।</small>
+            <strong data-i18n="about1Title">1. Check live lane colours:</strong>
+            <span data-i18n="about1Body">Green = 2W+4W space, Yellow = 2W/limited, Red = full.</span>
           </li>
           <li>
-            <strong>2. Powered by drivers like you:</strong> All live availability data comes from drivers who park here and tap once.
-            <br /><small>यह डेटा आप जैसे ड्राइवरों की 1-टैप रिपोर्ट से आता है।</small>
+            <strong data-i18n="about2Title">2. Powered by drivers like you:</strong>
+            <span data-i18n="about2Body">All live availability data comes from drivers who park here and tap once.</span>
           </li>
           <li>
-            <strong>3. Reports expire in 45 min:</strong> Pins turn grey when info is old. Crowd-reported — always follow signs on site.
-            <br /><small>45 मिनट में रिपोर्ट पुरानी हो जाती है। मौके पर साइन बोर्ड का पालन करें।</small>
+            <strong data-i18n="about3Title">3. Reports expire in 45 min:</strong>
+            <span data-i18n="about3Body">Pins turn grey when info is old. Crowd-reported — always follow signs on site.</span>
           </li>
         </ol>
-        <button id="about-ok" class="cta-primary full-w" type="button">Got it / समझ गया</button>
+        <button id="about-ok" class="cta-primary full-w" type="button" data-i18n="aboutOk">Got it</button>
       </div>
     </section>
 
