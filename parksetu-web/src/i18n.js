@@ -65,13 +65,20 @@ export const TRANSLATIONS = {
     impactNoteTitle: 'How a real pilot measures impact:',
     impactNoteBody:
       'Compare median time-to-park (GPS entry-to-stop) and main-street double-parking counts before vs. after QR signboards are installed.',
-    aboutTitle: 'How ParkSetu Works',
-    about1Title: '1. Check live lane colours:',
-    about1Body: 'Green = 2W+4W space, Yellow = 2W/limited, Red = full.',
-    about2Title: '2. Powered by drivers like you:',
-    about2Body: 'All live availability data comes from drivers who park here and tap once.',
-    about3Title: '3. Reports expire in 45 min:',
-    about3Body: 'Pins turn grey when info is old. Crowd-reported — always follow signs on site.',
+    aboutTitle: 'About ParkSetu',
+    aboutProblemTitle: 'The Problem It Solves:',
+    aboutProblemBody:
+      'Main streets in Sitabuldi, Dharampeth & Sadar choke with kerbside parking while legal side lanes a few metres away sit empty because drivers cannot see or trust them.',
+    aboutHowTitle: 'How to Use (for Judges & Drivers):',
+    about1Title: '1. Find free lanes:',
+    about1Body:
+      'Tap any pin (Green = 2W+4W, Yellow = 2W only, Red = Full) or tap "Find free side lane near me" for the 3 nearest options + walking directions.',
+    about2Title: '2. Report in 1 tap (data from drivers like you):',
+    about2Body:
+      'Tap a pin (or "Parked here?") and press one status button. Live updates sync across open tabs in real time; repeat spam is blocked for 10 min.',
+    about3Title: '3. QR-ready & trustworthy:',
+    about3Body:
+      'Each lane has a shareable ?place= QR link, legal status tag, and 45-min expiry. Crowd-reported — always follow signs on site.',
     aboutOk: 'Got it',
   },
   hi: {
@@ -137,13 +144,20 @@ export const TRANSLATIONS = {
     impactNoteTitle: 'वास्तविक पायलट में प्रभाव कैसे मापा जाएगा:',
     impactNoteBody:
       'QR बोर्ड लगने से पहले और बाद के पार्किंग खोजने के समय (GPS) और मुख्य सड़क की भीड़ की तुलना की जाएगी।',
-    aboutTitle: 'पार्कसेतु कैसे काम करता है',
-    about1Title: '1. लाइव रंग देखें:',
-    about1Body: 'हरा = 2W+4W जगह, पीला = सिर्फ 2W, लाल = भरा हुआ।',
-    about2Title: '2. आप जैसे ड्राइवरों द्वारा संचालित:',
-    about2Body: 'यह पूरा लाइव डेटा यहाँ पार्क करने वाले ड्राइवरों की 1-टैप रिपोर्ट से आता है।',
-    about3Title: '3. 45 मिनट में रिपोर्ट पुरानी होती है:',
-    about3Body: 'जानकारी पुरानी होने पर पिन ग्रे हो जाता है। मौके पर साइन बोर्ड का पालन करें।',
+    aboutTitle: 'पार्कसेतु के बारे में',
+    aboutProblemTitle: 'यह कौन सी समस्या हल करता है:',
+    aboutProblemBody:
+      'सीताबर्डी, धरमपेठ और सदर की मुख्य सड़कों पर पार्किंग से जाम लगता है, जबकि कुछ मीटर दूर वैध साइड लेन खाली रहती हैं क्योंकि ड्राइवर उन्हें देख या उन पर भरोसा नहीं कर पाते।',
+    aboutHowTitle: 'उपयोग कैसे करें (जजों और ड्राइवरों के लिए):',
+    about1Title: '1. खाली लेन खोजें:',
+    about1Body:
+      'किसी भी पिन पर टैप करें (हरा = 2W+4W, पीला = सिर्फ 2W, लाल = भरा) या पास की 3 खाली लेन देखने के लिए नीचे बटन दबाएं।',
+    about2Title: '2. 1 टैप में रिपोर्ट करें:',
+    about2Body:
+      'पिन टैप कर स्थिति चुनें — यह डेटा आप जैसे ड्राइवरों से आता है और सभी टैब में तुरंत अपडेट होता है (10 मिनट एंटी-स्पैम लॉक के साथ)।',
+    about3Title: '3. QR-तैयार और भरोसेमंद:',
+    about3Body:
+      'हर लेन का ?place= QR लिंक, वैधता टैग और 45 मिनट की समय-सीमा है। मौके पर साइन बोर्ड का पालन करें।',
     aboutOk: 'समझ गया',
   },
   mr: {
@@ -209,13 +223,20 @@ export const TRANSLATIONS = {
     impactNoteTitle: 'प्रत्यक्ष पायलटमध्ये प्रभाव कसा मोजला जाईल:',
     impactNoteBody:
       'QR फलक लावण्यापूर्वी आणि नंतर पार्किंग शोधण्याचा वेळ (GPS) आणि मुख्य रस्त्यावरील गर्दीची तुलना केली जाईल.',
-    aboutTitle: 'पार्कसेतू कसे कार्य करते',
-    about1Title: '1. लाइव्ह रंग पहा:',
-    about1Body: 'हिरवा = 2W+4W जागा, पिवळा = फक्त 2W, लाल = जागा नाही.',
-    about2Title: '2. तुमच्यासारख्या चालकांद्वारे चालवलेले:',
-    about2Body: 'हा सर्व लाइव्ह डेटा इथे पार्क करणाऱ्या चालकांच्या 1-टॅप अहवालातून येतो.',
-    about3Title: '3. 45 मिनिटांत माहिती जुनी होते:',
-    about3Body: 'माहिती जुनी झाल्यावर पिन राखाडी होतो. जागेवरच्या फलकांचे पालन करा.',
+    aboutTitle: 'पार्कसेतू बद्दल',
+    aboutProblemTitle: 'ही कोणती समस्या सोडवते:',
+    aboutProblemBody:
+      'सीताबर्डी, धरमपेठ आणि सदरच्या मुख्य रस्त्यांवर पार्किंगमुळे वाहतूक कोंडी होते, तर काही मीटरवरील कायदेशीर साइड लेन रिकाम्या राहतात कारण चालकांना त्या दिसत नाहीत किंवा विश्वास वाटत नाही.',
+    aboutHowTitle: 'कसे वापरावे (परीक्षक आणि चालकांसाठी):',
+    about1Title: '1. मोकळी लेन शोधा:',
+    about1Body:
+      'कोणत्याही पिनवर टॅप करा (हिरवा = 2W+4W, पिवळा = फक्त 2W, लाल = भरलेले) किंवा जवळच्या 3 मोकळ्या लेनसाठी बटण दाबा.',
+    about2Title: '2. 1 टॅपमध्ये अहवाल द्या:',
+    about2Body:
+      'पिन टॅप करून स्थिती निवडा — हा डेटा तुमच्यासारख्या चालकांकडून येतो आणि सर्व टॅबमध्ये लगेच अपडेट होतो (10 मिनिटे अँटी-स्पॅम लॉकसह).',
+    about3Title: '3. QR-सज्ज आणि विश्वासार्ह:',
+    about3Body:
+      'प्रत्येक लेनची ?place= QR लिंक, कायदेशीर टॅग आणि 45 मिनिटांची मुदत आहे. जागेवरच्या फलकांचे पालन करा.',
     aboutOk: 'समजले',
   },
 };

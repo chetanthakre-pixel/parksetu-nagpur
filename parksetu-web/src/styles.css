@@ -628,10 +628,31 @@ body {
   position: relative;
   width: 100%;
   max-width: 400px;
+  max-height: 88vh;
+  overflow-y: auto;
   background: #ffffff;
   border: 2.5px solid #000000;
   border-radius: 14px;
   padding: 16px;
+}
+
+.about-problem {
+  background: var(--soft);
+  border-left: 3px solid #000000;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.about-problem p {
+  margin: 4px 0 0;
+}
+
+.about-section-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 800;
 }
 
 .modal-card h2 {
