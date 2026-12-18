@@ -86,6 +86,9 @@ export function friendlyReportError(error, lang = 'en') {
   if (msg.toLowerCase().includes('wait before reporting')) {
     return t.errCooldown;
   }
+  if (error?.code === '42501' || msg.toLowerCase().includes('permission denied')) {
+    return 'Database permission missing (GRANT INSERT ON reports TO anon).';
+  }
   return t.errGeneric;
 }
 

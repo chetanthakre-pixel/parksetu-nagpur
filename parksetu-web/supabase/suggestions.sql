@@ -18,3 +18,6 @@ drop policy if exists "insert place suggestions" on place_suggestions;
 create policy "insert place suggestions" on place_suggestions
   for insert to anon
   with check (char_length(trim(name)) between 1 and 60);
+
+grant usage on schema public to anon;
+grant insert on place_suggestions to anon;
