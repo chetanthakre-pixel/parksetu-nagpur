@@ -104,3 +104,11 @@ export function getOrCreateDeviceId(storage = globalThis.localStorage) {
 export function googleMapsDirUrl(lat, lng) {
   return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=walking`;
 }
+
+export function whatsappShareUrl(place, lang = 'en', baseUrl = '') {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  const status = getStatusLabel(place.color || 'grey', lang);
+  const shareLink = `${baseUrl}?place=${place.id}`;
+  const text = t.whatsappMsg(place.name, place.area, status, shareLink);
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}

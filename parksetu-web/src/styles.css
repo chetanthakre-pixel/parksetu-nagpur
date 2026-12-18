@@ -495,18 +495,28 @@ body {
   font-weight: 700;
 }
 
-.copy-link-btn {
-  display: block;
-  width: 100%;
+.share-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
   margin-top: 8px;
-  padding: 10px 12px;
+}
+
+.copy-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 8px;
   min-height: 42px;
   background: #ffffff;
   color: #000000;
   border: 1.5px solid #000000;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
 }
 

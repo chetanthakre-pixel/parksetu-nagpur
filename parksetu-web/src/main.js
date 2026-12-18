@@ -15,6 +15,7 @@ import {
   getOrCreateDeviceId,
   getStatusLabel,
   googleMapsDirUrl,
+  whatsappShareUrl,
 } from './utils.js';
 
 const SITABULDI_CENTER = [21.1468, 79.0865];
@@ -169,6 +170,8 @@ function openPlaceSheet(place) {
   feedback.textContent = '';
 
   document.getElementById('sheet-nav').href = googleMapsDirUrl(place.lat, place.lng);
+  const baseUrl = `${window.location.origin}${window.location.pathname}`;
+  document.getElementById('sheet-whatsapp').href = whatsappShareUrl(place, currentLang, baseUrl);
 
   elNearestSheet.classList.remove('open');
   elPlaceSheet.classList.add('open');

@@ -11,6 +11,9 @@ export const TRANSLATIONS = {
     areaSadar: 'Sadar',
     carFilterBtn: '4W Car only',
     copyLinkBtn: 'Copy lane link (for QR)',
+    whatsappBtn: 'Share on WhatsApp',
+    whatsappMsg: (name, area, status, url) =>
+      `Parking update for ${name}, ${area}: ${status}. Check live: ${url}`,
     linkCopied: 'Lane link copied!',
     recentActivityTitle: 'Recent driver updates:',
     noActivityYet: 'No recent reports in the last 45 min.',
@@ -91,6 +94,9 @@ export const TRANSLATIONS = {
     areaSadar: 'सदर',
     carFilterBtn: 'सिर्फ 4W कार',
     copyLinkBtn: 'लेन लिंक कॉपी करें (QR के लिए)',
+    whatsappBtn: 'WhatsApp पर शेयर करें',
+    whatsappMsg: (name, area, status, url) =>
+      `${name}, ${area} पार्किंग अपडेट: ${status}। लाइव देखें: ${url}`,
     linkCopied: 'लेन लिंक कॉपी हो गया!',
     recentActivityTitle: 'ड्राइवरों के ताज़ा अपडेट:',
     noActivityYet: 'पिछले 45 मिनट में कोई रिपोर्ट नहीं।',
@@ -170,6 +176,9 @@ export const TRANSLATIONS = {
     areaSadar: 'सदर',
     carFilterBtn: 'फक्त 4W कार',
     copyLinkBtn: 'लेन लिंक कॉपी करा (QR साठी)',
+    whatsappBtn: 'WhatsApp वर शेअर करा',
+    whatsappMsg: (name, area, status, url) =>
+      `${name}, ${area} पार्किंग अपडेट: ${status}। लाइव्ह पहा: ${url}`,
     linkCopied: 'लेन लिंक कॉपी झाली!',
     recentActivityTitle: 'चालकांचे ताजे अपडेट्स:',
     noActivityYet: 'गेल्या 45 मिनिटांत कोणताही अहवाल नाही.',
