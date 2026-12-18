@@ -2,7 +2,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './styles.css';
 import { createClient } from '@supabase/supabase-js';
-import { SUPABASE_URL, SUPABASE_ANON_KEY, isConfigured } from './config.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, CARTO_API_KEY, isConfigured } from './config.js';
 import { TRANSLATIONS, getSavedLang, saveLang } from './i18n.js';
 import {
   filterVisiblePlaces,
@@ -84,16 +84,23 @@ function applyLanguage(lang) {
   }
 }
 
-// Initialize monochrome Leaflet map (CartoDB Positron with OSM grayscale fallback)
+// Initialize monochrome Leaflet map (CartoDB Positron with optional API key + OSM grayscale fallback)
 const map = L.map('map', { zoomControl: false }).setView(SITABULDI_CENTER, 15);
 L.control.zoom({ position: 'topright' }).addTo(map);
-const cartoLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+
+const cartoUrl = CARTO_API_KEY
+  ? `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?api_key=${encodeURIComponent(CARTO_API_KEY)}`
+  : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+
+const cartoLayer = L.tileLayer(cartoUrl, {
   maxZoom: 19,
   attribution: '&copy; OpenStreetMap &copy; CARTO',
 }).addTo(map);
 
+let cartoLoaded = false;
 let fallbackActive = false;
-cartoLayer.on('tileerror', () => {
+
+function activateOsmFallback() {
   if (fallbackActive) return;
   fallbackActive = true;
   map.removeLayer(cartoLayer);
@@ -102,7 +109,17 @@ cartoLayer.on('tileerror', () => {
     attribution: '&copy; OpenStreetMap contributors',
   }).addTo(map);
   map.getPane('tilePane')?.classList.add('bw-fallback');
+}
+
+cartoLayer.on('tileload', () => {
+  cartoLoaded = true;
 });
+cartoLayer.on('tileerror', activateOsmFallback);
+
+// If Carto tiles neither load nor error within 3s (e.g. blocked/stalled), switch to OSM grayscale
+setTimeout(() => {
+  if (!cartoLoaded) activateOsmFallback();
+}, 3000);
 
 setTimeout(() => map.invalidateSize(), 150);
 window.addEventListener('resize', () => map.invalidateSize());
