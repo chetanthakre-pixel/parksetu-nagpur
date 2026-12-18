@@ -18,6 +18,9 @@
           <button class="lang-btn" data-lang="hi" type="button">हिं</button>
           <button class="lang-btn" data-lang="mr" type="button">मरा</button>
         </div>
+        <button id="btn-suggest" class="icon-btn" type="button" data-i18n="suggestBtn">
+          + Lane
+        </button>
         <button id="btn-impact" class="icon-btn" type="button" data-i18n="impactBtn">
           Impact
         </button>
@@ -49,6 +52,11 @@
 
     <main class="map-wrap">
       <div id="map" aria-label="Nagpur side-lane parking map"></div>
+
+      <div id="suggest-banner" class="suggest-banner hidden" role="status">
+        <span data-i18n="suggestBanner">Tap the map to drop a pin on the missing lane</span>
+        <button id="suggest-cancel" class="bw-btn-sm" type="button" data-i18n="cancelBtn">Cancel</button>
+      </div>
 
       <div class="bottom-cta">
         <button id="btn-parked-here" class="cta-primary" type="button" data-i18n="parkedHereTitle">
@@ -145,6 +153,29 @@
       <p class="disclaimer" data-i18n="disclaimer">
         Crowd-reported. Follow signs on site.
       </p>
+    </section>
+
+    <!-- Suggest a Missing Lane Sheet -->
+    <section id="suggest-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="suggest-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <button id="suggest-close" class="close-btn" type="button" aria-label="Close">×</button>
+      <h2 id="suggest-title" data-i18n="suggestTitle">Suggest a missing lane</h2>
+      <p id="suggest-coords" class="sheet-sub"></p>
+      <div id="suggest-feedback" class="feedback hidden" role="status"></div>
+      <form id="suggest-form" class="suggest-form">
+        <label class="field-label" for="suggest-name" data-i18n="suggestNameLabel">Lane name (max 60 chars)</label>
+        <input id="suggest-name" class="field-input" type="text" maxlength="60" required placeholder="e.g. Lane behind Variety Square" />
+        <label class="field-label" for="suggest-area" data-i18n="suggestAreaLabel">Area (optional)</label>
+        <select id="suggest-area" class="field-input">
+          <option value="Sitabuldi" data-i18n="areaSitabuldi">Sitabuldi</option>
+          <option value="Dharampeth" data-i18n="areaDharampeth">Dharampeth</option>
+          <option value="Sadar" data-i18n="areaSadar">Sadar</option>
+          <option value="Other" data-i18n="suggestAreaOther">Other</option>
+        </select>
+        <button id="suggest-submit" class="cta-primary full-w" type="submit" data-i18n="suggestSubmitBtn">
+          Submit suggestion
+        </button>
+      </form>
     </section>
 
     <!-- Impact Panel Modal -->

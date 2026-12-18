@@ -85,3 +85,21 @@ grant select on place_status to anon;
 
 -- Enable Realtime on reports so clients update live without reload:
 alter publication supabase_realtime add table reports;
+
+-- Crowd suggestions for missing lanes (INSERT only by anon; never shown on public map)
+create table if not exists place_suggestions (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  lat double precision not null,
+  lng double precision not null,
+  area text,
+  device_id text,
+  created_at timestamptz default now()
+);
+
+alter table place_suggestions enable row level security;
+
+drop policy if exists "insert place suggestions" on place_suggestions;
+create policy "insert place suggestions" on place_suggestions
+  for insert to anon
+  with check (char_length(trim(name)) between 1 and 60);

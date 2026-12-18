@@ -37,11 +37,16 @@ let selectedPlace = null;
 let nearestSnapshot = null; // { places, showDistance, subKey, areaLabel }
 let markersLayer = null;
 let deepLinkHandled = false;
+let suggestMode = false;
+let suggestPin = null;
+let suggestCoords = null;
 
 // DOM refs
 const elConfigBanner = document.getElementById('config-banner');
 const elPlaceSheet = document.getElementById('place-sheet');
 const elNearestSheet = document.getElementById('nearest-sheet');
+const elSuggestSheet = document.getElementById('suggest-sheet');
+const elSuggestBanner = document.getElementById('suggest-banner');
 const elImpactModal = document.getElementById('impact-modal');
 const elAboutModal = document.getElementById('about-modal');
 const elToast = document.getElementById('toast');
@@ -70,6 +75,8 @@ function applyLanguage(lang) {
       el.textContent = dict[key];
     }
   });
+  const suggestInput = document.getElementById('suggest-name');
+  if (suggestInput) suggestInput.placeholder = dict.suggestNamePlaceholder;
 
   // Re-render open dynamic views in the newly selected language
   if (selectedPlace && elPlaceSheet.classList.contains('open')) {
@@ -180,7 +187,40 @@ function openPlaceSheet(place) {
 function closeSheets() {
   elPlaceSheet.classList.remove('open');
   elNearestSheet.classList.remove('open');
+  elSuggestSheet.classList.remove('open');
 }
+
+function exitSuggestMode() {
+  suggestMode = false;
+  elSuggestBanner.classList.add('hidden');
+  document.getElementById('map').style.cursor = '';
+  if (suggestPin) {
+    map.removeLayer(suggestPin);
+    suggestPin = null;
+  }
+  suggestCoords = null;
+}
+
+map.on('click', (e) => {
+  if (!suggestMode) return;
+  suggestCoords = {
+    lat: Number(e.latlng.lat.toFixed(6)),
+    lng: Number(e.latlng.lng.toFixed(6)),
+  };
+  if (suggestPin) map.removeLayer(suggestPin);
+  suggestPin = L.marker([suggestCoords.lat, suggestCoords.lng], {
+    icon: L.divIcon({
+      className: '',
+      html: '<div class="suggest-pin">+</div>',
+      iconSize: [26, 26],
+      iconAnchor: [13, 13],
+    }),
+  }).addTo(map);
+  document.getElementById('suggest-coords').textContent = `${suggestCoords.lat}, ${suggestCoords.lng}`;
+  document.getElementById('suggest-feedback').classList.add('hidden');
+  closeSheets();
+  elSuggestSheet.classList.add('open');
+});
 
 async function fetchPlaces() {
   if (!supabase) return;
@@ -421,6 +461,59 @@ document.getElementById('btn-copy-link').addEventListener('click', async () => {
 
 document.getElementById('sheet-close').addEventListener('click', closeSheets);
 document.getElementById('nearest-close').addEventListener('click', closeSheets);
+document.getElementById('suggest-close').addEventListener('click', () => {
+  closeSheets();
+  exitSuggestMode();
+});
+
+document.getElementById('btn-suggest').addEventListener('click', () => {
+  closeSheets();
+  suggestMode = true;
+  elSuggestBanner.classList.remove('hidden');
+  document.getElementById('map').style.cursor = 'crosshair';
+});
+
+document.getElementById('suggest-cancel').addEventListener('click', exitSuggestMode);
+
+document.getElementById('suggest-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const dict = t();
+  const name = document.getElementById('suggest-name').value.trim();
+  const area = document.getElementById('suggest-area').value;
+  const feedback = document.getElementById('suggest-feedback');
+
+  if (!name || name.length > 60 || !suggestCoords) {
+    feedback.textContent = dict.suggestErrName;
+    feedback.classList.remove('hidden');
+    return;
+  }
+  if (!supabase) {
+    showToast('Configure Supabase .env first');
+    return;
+  }
+
+  const submitBtn = document.getElementById('suggest-submit');
+  submitBtn.disabled = true;
+  const { error } = await supabase.from('place_suggestions').insert({
+    name,
+    lat: suggestCoords.lat,
+    lng: suggestCoords.lng,
+    area,
+    device_id: deviceId,
+  });
+  submitBtn.disabled = false;
+
+  if (error) {
+    feedback.textContent = dict.suggestErrFail;
+    feedback.classList.remove('hidden');
+    return;
+  }
+
+  document.getElementById('suggest-form').reset();
+  closeSheets();
+  exitSuggestMode();
+  showToast(dict.suggestThanks);
+});
 
 document.querySelectorAll('.report-btn').forEach((btn) => {
   btn.addEventListener('click', () => submitReport(btn.dataset.status));
