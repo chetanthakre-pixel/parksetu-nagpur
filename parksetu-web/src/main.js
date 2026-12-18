@@ -43,6 +43,7 @@ let suggestCoords = null;
 
 // DOM refs
 const elConfigBanner = document.getElementById('config-banner');
+const elOfflineBanner = document.getElementById('offline-banner');
 const elPlaceSheet = document.getElementById('place-sheet');
 const elNearestSheet = document.getElementById('nearest-sheet');
 const elSuggestSheet = document.getElementById('suggest-sheet');
@@ -222,36 +223,62 @@ map.on('click', (e) => {
   elSuggestSheet.classList.add('open');
 });
 
+let retryTimer = null;
+
+function scheduleRetry() {
+  if (retryTimer) return;
+  retryTimer = setTimeout(() => {
+    retryTimer = null;
+    fetchPlaces();
+  }, 30000);
+}
+
 async function fetchPlaces() {
   if (!supabase) return;
-  const { data, error } = await supabase.from('place_status').select('*').order('name');
-  if (error) {
-    showToast(t().toastLoadErr);
-    return;
-  }
-  allPlaces = data || [];
-  renderMarkers();
+  try {
+    const { data, error } = await supabase.from('place_status').select('*').order('name');
+    if (error) throw error;
 
-  // Handle QR deep-link (?place=<id>) once on first load
-  if (!deepLinkHandled) {
-    deepLinkHandled = true;
-    const placeId = new URLSearchParams(window.location.search).get('place');
-    if (placeId) {
-      const target = allPlaces.find((p) => p.id === placeId && p.legal_status !== 'unverified');
-      if (target) {
-        map.setView([target.lat, target.lng], 17);
-        openPlaceSheet(target);
+    elOfflineBanner.classList.add('hidden');
+    if (retryTimer) {
+      clearTimeout(retryTimer);
+      retryTimer = null;
+    }
+
+    allPlaces = data || [];
+    renderMarkers();
+
+    // Handle QR deep-link (?place=<id>) once on first load
+    if (!deepLinkHandled) {
+      deepLinkHandled = true;
+      const placeId = new URLSearchParams(window.location.search).get('place');
+      if (placeId) {
+        const target = allPlaces.find((p) => p.id === placeId && p.legal_status !== 'unverified');
+        if (target) {
+          map.setView([target.lat, target.lng], 17);
+          openPlaceSheet(target);
+        }
       }
     }
-  }
 
-  if (selectedPlace && elPlaceSheet.classList.contains('open')) {
-    const updated = allPlaces.find((p) => p.id === selectedPlace.id);
-    if (updated && updated.legal_status !== 'unverified') {
-      openPlaceSheet(updated);
+    if (selectedPlace && elPlaceSheet.classList.contains('open')) {
+      const updated = allPlaces.find((p) => p.id === selectedPlace.id);
+      if (updated && updated.legal_status !== 'unverified') {
+        openPlaceSheet(updated);
+      }
     }
+  } catch {
+    // Keep last loaded pins in allPlaces and retry every 30s
+    elOfflineBanner.classList.remove('hidden');
+    scheduleRetry();
   }
 }
+
+window.addEventListener('offline', () => {
+  elOfflineBanner.classList.remove('hidden');
+  scheduleRetry();
+});
+window.addEventListener('online', fetchPlaces);
 
 async function fetchImpact() {
   if (!supabase) return;
