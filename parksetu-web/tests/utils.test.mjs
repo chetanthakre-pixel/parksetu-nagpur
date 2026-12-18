@@ -28,6 +28,12 @@ test('filterVisiblePlaces excludes unverified places and filters by area', () =>
     sitabuldi.map((p) => p.id),
     ['1', '2']
   );
+
+  const carOnly = filterVisiblePlaces(SAMPLE_PLACES, 'All', true);
+  assert.deepEqual(
+    carOnly.map((p) => p.id),
+    ['1']
+  );
 });
 
 test('findNearestAvailable returns only green/yellow verified places sorted by distance', () => {
@@ -37,6 +43,12 @@ test('findNearestAvailable returns only green/yellow verified places sorted by d
     ['1', '3']
   );
   assert.ok(nearest[0].distanceMeters < nearest[1].distanceMeters);
+
+  const nearestCar = findNearestAvailable(SAMPLE_PLACES, 21.147, 79.086, 3, true);
+  assert.deepEqual(
+    nearestCar.map((p) => p.id),
+    ['1']
+  );
 });
 
 test('findNearestPlace finds closest verified place regardless of color', () => {

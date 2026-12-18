@@ -12,14 +12,17 @@ export function haversineMeters(lat1, lng1, lat2, lng2) {
   return Math.round(2 * EARTH_RADIUS_M * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 }
 
-export function filterVisiblePlaces(places, area = 'All') {
+export function filterVisiblePlaces(places, area = 'All', carOnly = false) {
   return places.filter(
-    (p) => p.legal_status !== 'unverified' && (area === 'All' || p.area === area)
+    (p) =>
+      p.legal_status !== 'unverified' &&
+      (area === 'All' || p.area === area) &&
+      (!carOnly || p.color === 'green')
   );
 }
 
 export function findNearestPlace(places, userLat, userLng) {
-  const visible = filterVisiblePlaces(places, 'All');
+  const visible = filterVisiblePlaces(places, 'All', false);
   if (!visible.length) return null;
   let best = null;
   let bestDist = Infinity;
@@ -33,9 +36,9 @@ export function findNearestPlace(places, userLat, userLng) {
   return best;
 }
 
-export function findNearestAvailable(places, userLat, userLng, limit = 3) {
-  return filterVisiblePlaces(places, 'All')
-    .filter((p) => p.color === 'green' || p.color === 'yellow')
+export function findNearestAvailable(places, userLat, userLng, limit = 3, carOnly = false) {
+  return filterVisiblePlaces(places, 'All', carOnly)
+    .filter((p) => (carOnly ? p.color === 'green' : p.color === 'green' || p.color === 'yellow'))
     .map((p) => ({
       ...p,
       distanceMeters: haversineMeters(userLat, userLng, p.lat, p.lng),

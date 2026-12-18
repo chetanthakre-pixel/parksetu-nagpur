@@ -30,9 +30,11 @@ const deviceId = getOrCreateDeviceId();
 let currentLang = getSavedLang();
 let allPlaces = [];
 let activeArea = 'All';
+let carOnly = false;
 let selectedPlace = null;
 let nearestSnapshot = null; // { places, showDistance, subKey, areaLabel }
 let markersLayer = null;
+let deepLinkHandled = false;
 
 // DOM refs
 const elConfigBanner = document.getElementById('config-banner');
@@ -119,7 +121,7 @@ function pinIcon(color) {
 
 function renderMarkers() {
   markersLayer.clearLayers();
-  const visible = filterVisiblePlaces(allPlaces, activeArea);
+  const visible = filterVisiblePlaces(allPlaces, activeArea, carOnly);
   for (const place of visible) {
     const marker = L.marker([place.lat, place.lng], {
       icon: pinIcon(place.color || 'grey'),
@@ -184,6 +186,19 @@ async function fetchPlaces() {
   allPlaces = data || [];
   renderMarkers();
 
+  // Handle QR deep-link (?place=<id>) once on first load
+  if (!deepLinkHandled) {
+    deepLinkHandled = true;
+    const placeId = new URLSearchParams(window.location.search).get('place');
+    if (placeId) {
+      const target = allPlaces.find((p) => p.id === placeId && p.legal_status !== 'unverified');
+      if (target) {
+        map.setView([target.lat, target.lng], 17);
+        openPlaceSheet(target);
+      }
+    }
+  }
+
   if (selectedPlace && elPlaceSheet.classList.contains('open')) {
     const updated = allPlaces.find((p) => p.id === selectedPlace.id);
     if (updated && updated.legal_status !== 'unverified') {
@@ -208,6 +223,33 @@ async function fetchImpact() {
 
   document.getElementById('stat-today').textContent = count ?? 0;
   document.getElementById('stat-confirmed').textContent = confirmedCount;
+
+  const { data: recent } = await supabase
+    .from('reports')
+    .select('status, created_at, place_id')
+    .order('created_at', { ascending: false })
+    .limit(5);
+
+  const listEl = document.getElementById('impact-activity');
+  const dict = t();
+  listEl.innerHTML = '';
+
+  if (!recent?.length) {
+    listEl.innerHTML = `<li class="activity-item">${dict.noActivityYet}</li>`;
+    return;
+  }
+
+  const placeById = new Map(allPlaces.map((p) => [p.id, p.name]));
+  const statusColor = { both: 'green', two_wheeler: 'yellow', full: 'red' };
+  for (const r of recent) {
+    const color = statusColor[r.status] || 'grey';
+    const name = placeById.get(r.place_id) || 'Side lane';
+    const ago = formatMinutesAgo(r.created_at, currentLang) || '';
+    const li = document.createElement('li');
+    li.className = 'activity-item';
+    li.innerHTML = `<i class="dot ${color}"></i><span><strong>${name}</strong> · ${getStatusLabel(color, currentLang)} (${ago})</span>`;
+    listEl.appendChild(li);
+  }
 }
 
 async function submitReport(status) {
@@ -308,7 +350,7 @@ async function handleFindNearest() {
 
   try {
     const pos = await getUserLocation();
-    const nearest = findNearestAvailable(allPlaces, pos.lat, pos.lng, 3);
+    const nearest = findNearestAvailable(allPlaces, pos.lat, pos.lng, 3, carOnly);
     nearestSnapshot = { places: nearest, showDistance: true, subKey: 'found', areaLabel: null };
     sub.textContent = dict.nearestFound;
     renderNearestCards(nearest, true);
@@ -341,15 +383,34 @@ document.querySelectorAll('.lang-btn').forEach((btn) => {
 });
 
 // Area filter
-document.querySelectorAll('.filter-chip').forEach((btn) => {
+document.querySelectorAll('.filter-chip[data-area]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-chip').forEach((b) => b.classList.remove('active'));
+    document.querySelectorAll('.filter-chip[data-area]').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     activeArea = btn.dataset.area;
     renderMarkers();
     const center = AREA_CENTERS[activeArea];
     if (center) map.setView(center, activeArea === 'All' ? 14 : 15);
   });
+});
+
+// 4W Car-only filter
+document.getElementById('btn-car-only').addEventListener('click', (e) => {
+  carOnly = !carOnly;
+  e.currentTarget.classList.toggle('active', carOnly);
+  renderMarkers();
+});
+
+// Copy QR deep-link for selected lane
+document.getElementById('btn-copy-link').addEventListener('click', async () => {
+  if (!selectedPlace) return;
+  const url = `${window.location.origin}${window.location.pathname}?place=${selectedPlace.id}`;
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast(t().linkCopied);
+  } catch {
+    showToast(url);
+  }
 });
 
 document.getElementById('sheet-close').addEventListener('click', closeSheets);
@@ -365,8 +426,8 @@ document.getElementById('btn-parked-here').addEventListener('click', handleParke
 document.querySelectorAll('[data-fallback-area]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const area = btn.dataset.fallbackArea;
-    const filtered = filterVisiblePlaces(allPlaces, area).filter(
-      (p) => p.color === 'green' || p.color === 'yellow'
+    const filtered = filterVisiblePlaces(allPlaces, area, carOnly).filter((p) =>
+      carOnly ? p.color === 'green' : p.color === 'green' || p.color === 'yellow'
     );
     const slice = filtered.slice(0, 3);
     nearestSnapshot = { places: slice, showDistance: false, subKey: 'area', areaLabel: area };

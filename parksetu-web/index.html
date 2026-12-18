@@ -37,6 +37,7 @@
       <button class="filter-chip" data-area="Sitabuldi" data-i18n="areaSitabuldi" type="button">Sitabuldi</button>
       <button class="filter-chip" data-area="Dharampeth" data-i18n="areaDharampeth" type="button">Dharampeth</button>
       <button class="filter-chip" data-area="Sadar" data-i18n="areaSadar" type="button">Sadar</button>
+      <button id="btn-car-only" class="filter-chip" data-i18n="carFilterBtn" type="button">4W Car only</button>
     </nav>
 
     <div class="legend" aria-label="Status legend">
@@ -109,6 +110,9 @@
       <a id="sheet-nav" class="nav-link" target="_blank" rel="noopener noreferrer" data-i18n="navGoogleMaps">
         Navigate in Google Maps →
       </a>
+      <button id="btn-copy-link" class="copy-link-btn" type="button" data-i18n="copyLinkBtn">
+        Copy lane link (for QR)
+      </button>
     </section>
 
     <!-- Nearest Free Side Lanes Sheet -->
@@ -149,6 +153,10 @@
             <span id="stat-confirmed" class="stat-num">—</span>
             <span class="stat-label" data-i18n="impactConfirmed">Lanes confirmed (45m)</span>
           </div>
+        </div>
+        <div class="activity-block">
+          <p class="activity-title" data-i18n="recentActivityTitle">Recent driver updates:</p>
+          <ul id="impact-activity" class="activity-list"></ul>
         </div>
         <p class="impact-note">
           <strong data-i18n="impactNoteTitle">How a real pilot measures impact:</strong>
