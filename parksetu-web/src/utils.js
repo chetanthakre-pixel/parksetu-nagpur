@@ -55,6 +55,12 @@ export function formatMinutesAgo(isoTimestamp, lang = 'en', nowMs = Date.now()) 
   return t.minAgo(diffMin);
 }
 
+export function freshnessPercent(isoTimestamp, nowMs = Date.now()) {
+  if (!isoTimestamp) return 0;
+  const ageMin = Math.max(0, (nowMs - new Date(isoTimestamp).getTime()) / 60000);
+  return Math.max(0, Math.min(100, Math.round(((45 - ageMin) / 45) * 100)));
+}
+
 export function getLegalChipText(legalStatus, lang = 'en') {
   const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
   return legalStatus === 'notified' ? t.legalNotified : t.legalNoSign;

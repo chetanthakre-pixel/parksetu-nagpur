@@ -9,6 +9,7 @@ import {
   findNearestAvailable,
   findNearestPlace,
   formatMinutesAgo,
+  freshnessPercent,
   friendlyReportError,
   getLegalChipText,
   getOrCreateDeviceId,
@@ -151,6 +152,8 @@ function openPlaceSheet(place) {
   const ago = formatMinutesAgo(place.last_report_at, currentLang);
   document.getElementById('sheet-meta').textContent =
     count > 0 && ago ? dict.lastConfirmed(ago, count) : dict.noRecentReports;
+  const pct = count > 0 ? freshnessPercent(place.last_report_at) : 0;
+  document.getElementById('sheet-freshness-bar').style.width = `${pct}%`;
 
   document.getElementById('sheet-parking-tag').textContent = place.parking_allowed
     ? dict.legalYes
