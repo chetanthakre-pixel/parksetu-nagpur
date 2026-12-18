@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<title>ParkSetu Nagpur</title>
+<link rel="stylesheet" href="/static/vendor/leaflet.css">
+<style>
+  :root{
+    --ink:#10211a; --muted:#5d6b64; --bg:#f6f7f4; --card:#ffffff; --line:#dfe4de; --brand:#0f3d2e;
+    --green:#1e9e57; --yellow:#e8a800; --red:#d93a3a; --grey:#8a948e;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+  header{background:var(--brand);color:#fff;padding:10px 14px calc(8px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  header h1{font-size:17px;margin:0;letter-spacing:.2px;flex:1;min-width:140px}
+  header h1 small{display:block;font-weight:400;font-size:11px;opacity:.75;letter-spacing:0}
+  .seg{display:flex;background:rgba(255,255,255,.14);border-radius:8px;overflow:hidden}
+  .seg button{background:none;border:0;color:#fff;padding:6px 9px;font-size:13px;cursor:pointer;opacity:.75}
+  .seg button.on{background:#fff;color:var(--brand);opacity:1;font-weight:600}
+  .bar{background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;display:flex;gap:8px;overflow-x:auto;align-items:center;-webkit-overflow-scrolling:touch}
+  .chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
+  .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;padding:7px 12px;background:#fff;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+  #map{flex:1;min-height:0}
+  .pin{width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);color:#fff}
+  .pin b{transform:rotate(45deg);font-size:13px;line-height:1}
+  .pin.stale{opacity:.55}
+  .pin.mlcp{border-radius:8px;transform:none}
+  .pin.mlcp b{transform:none}
+  .fab{position:absolute;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:500;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+  .fab button{border:0;border-radius:999px;padding:13px 18px;font-size:15px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer}
+  #nearest{background:var(--green);color:#fff}
+  #share{background:#fff;color:var(--ink);padding:10px 14px;font-size:13px}
+  #sheet{position:fixed;left:0;right:0;bottom:0;z-index:1000;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .25s ease;padding:16px 16px calc(14px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}
+  #sheet.open{transform:none}
+  #sheet .x{position:absolute;right:12px;top:10px;border:0;background:#eef1ed;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
+  #sheet h2{margin:0 40px 2px 0;font-size:18px}
+  .area{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .status{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;margin:8px 0;font-weight:600}
+  .status.green{background:#e4f5ea;color:#116a3a}.status.yellow{background:#fff4d1;color:#7a5800}.status.red{background:#fde4e4;color:#a02020}.status.grey{background:#edf0ec;color:#4e5a53}
+  .meta{font-size:12px;color:var(--muted);margin:-2px 2px 10px}
+  .note{font-size:13px;color:var(--muted);margin:0 0 12px}
+  .ask{font-weight:600;margin:10px 0 8px;font-size:14px}
+  .btns{display:grid;gap:8px}
+  .btns button{border:2px solid transparent;border-radius:12px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center}
+  .btns .both{background:#e4f5ea;color:#116a3a;border-color:#bfe6cc}
+  .btns .two{background:#fff4d1;color:#7a5800;border-color:#f3dd93}
+  .btns .none{background:#fde4e4;color:#a02020;border-color:#f3bcbc}
+  .btns button:disabled{opacity:.5}
+  .nav{display:inline-block;margin-top:12px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:none}
+  .disc{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.45}
+  #toast{position:fixed;left:50%;top:70px;transform:translateX(-50%) translateY(-20px);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:2000;max-width:90vw;text-align:center}
+  #toast.show{opacity:1;transform:translateX(-50%)}
+  .foot{font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);padding:5px 12px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>ParkSetu Nagpur<small id="tag"></small></h1>
+  <div class="seg" id="lang"><button data-l="en">EN</button><button data-l="hi">हिं</button><button data-l="mr">मरा</button></div>
+</header>
+<div class="bar" id="areas"></div>
+<div class="legend" id="legend"></div>
+<div id="map"></div>
+<div class="foot" id="foot"></div>
+
+<div class="fab">
+  <button id="share"></button>
+  <button id="nearest"></button>
+</div>
+
+<div id="sheet" role="dialog" aria-modal="true">
+  <button class="x" id="close" aria-label="Close">×</button>
+  <h2 id="s-name"></h2>
+  <div class="area" id="s-area"></div>
+  <div class="status" id="s-status"></div>
+  <div class="meta" id="s-meta"></div>
+  <p class="note" id="s-note"></p>
+  <div class="ask" id="s-ask"></div>
+  <div class="btns">
+    <button class="both" data-v="both"></button>
+    <button class="two" data-v="two"></button>
+    <button class="none" data-v="none"></button>
+  </div>
+  <a class="nav" id="s-nav" target="_blank" rel="noopener"></a>
+  <div class="disc" id="s-disc"></div>
+</div>
+<div id="toast"></div>
+
+<script src="/static/vendor/leaflet.js"></script>
+<script>
+const T = {
+  en:{tag:"Find side-lane parking before you enter the jam",all:"All",
+    green:"Space for 2W + 4W",yellow:"Maybe space",red:"Very hard to find",grey:"No recent report",
+    sgreen:"Space for 2W and 4W",syellow:"Maybe space (2W more likely)",sred:"Very hard to find a spot",sgrey:"No recent report yet. Be the first!",
+    ask:"What is parking like here right now?",both:"Space for 2W & 4W",two:"Space for 2W only",none:"No space",
+    nearest:"Nearest free spot",share:"Share / QR",navigate:"Navigate here",
+    updated:(m,n)=>`Updated ${m<1?"just now":m+" min ago"} · ${n} report${n==1?"":"s"} in the last hour`,
+    stale:"older than 20 min, may have changed",
+    thanks:"Thanks! The map is updated.",locating:"Finding your location…",noloc:"Allow location to use this",
+    nofree:"No free spot reported yet. Showing the nearest maybe-spot.",nothing:"No reports yet. Tap a pin and report!",
+    onsite:"You are near this spot, so your report counts more.",offsite:"You are far from this spot, so your report counts less.",
+    disc:"Crowd-reported, not official. Always follow the NMC / Traffic Police signs on site.",
+    foot:n=>`${n} locations mapped · Sitabuldi, Dharampeth, Sadar`,copied:"Link copied",mlcp:"Multi-level parking"},
+  hi:{tag:"जाम में घुसने से पहले साइड-लेन पार्किंग खोजें",all:"सभी",
+    green:"दोपहिया + चारपहिया के लिए जगह",yellow:"शायद जगह मिले",red:"जगह मिलना बहुत मुश्किल",grey:"हाल की कोई रिपोर्ट नहीं",
+    sgreen:"दोपहिया और चारपहिया के लिए जगह",syellow:"शायद जगह मिले (दोपहिया की संभावना ज़्यादा)",sred:"जगह मिलना बहुत मुश्किल",sgrey:"अभी कोई रिपोर्ट नहीं। पहली रिपोर्ट आप दें!",
+    ask:"अभी यहाँ पार्किंग कैसी है?",both:"दोपहिया व चारपहिया दोनों के लिए जगह",two:"सिर्फ दोपहिया के लिए जगह",none:"जगह नहीं है",
+    nearest:"सबसे पास की खाली जगह",share:"शेयर / QR",navigate:"यहाँ का रास्ता",
+    updated:(m,n)=>`${m<1?"अभी":m+" मिनट पहले"} अपडेट · पिछले घंटे में ${n} रिपोर्ट`,
+    stale:"20 मिनट से पुरानी, बदल सकती है",
+    thanks:"धन्यवाद! नक्शा अपडेट हो गया।",locating:"आपकी लोकेशन खोज रहे हैं…",noloc:"इसके लिए लोकेशन की अनुमति दें",
+    nofree:"अभी कोई खाली जगह रिपोर्ट नहीं हुई। सबसे पास की 'शायद' जगह दिखा रहे हैं।",nothing:"अभी कोई रिपोर्ट नहीं। पिन दबाकर रिपोर्ट करें!",
+    onsite:"आप इस जगह के पास हैं, इसलिए आपकी रिपोर्ट का वज़न ज़्यादा है।",offsite:"आप इस जगह से दूर हैं, इसलिए आपकी रिपोर्ट का वज़न कम है।",
+    disc:"यह लोगों की रिपोर्ट पर आधारित है, आधिकारिक नहीं। हमेशा मौके पर लगे NMC / ट्रैफिक पुलिस के संकेत मानें।",
+    foot:n=>`${n} जगहें · सीताबर्डी, धरमपेठ, सदर`,copied:"लिंक कॉपी हुआ",mlcp:"मल्टी-लेवल पार्किंग"},
+  mr:{tag:"गर्दीत शिरण्याआधी साइड-लेन पार्किंग शोधा",all:"सर्व",
+    green:"दुचाकी + चारचाकीसाठी जागा",yellow:"कदाचित जागा मिळेल",red:"जागा मिळणे खूप कठीण",grey:"अलीकडील अहवाल नाही",
+    sgreen:"दुचाकी आणि चारचाकीसाठी जागा",syellow:"कदाचित जागा मिळेल (दुचाकीची शक्यता जास्त)",sred:"जागा मिळणे खूप कठीण",sgrey:"अजून अहवाल नाही. पहिला अहवाल तुम्ही द्या!",
+    ask:"आत्ता इथे पार्किंग कशी आहे?",both:"दुचाकी व चारचाकी दोन्हीसाठी जागा",two:"फक्त दुचाकीसाठी जागा",none:"जागा नाही",
+    nearest:"सर्वात जवळची रिकामी जागा",share:"शेअर / QR",navigate:"इथे जाण्याचा मार्ग",
+    updated:(m,n)=>`${m<1?"आत्ताच":m+" मिनिटांपूर्वी"} अद्यतनित · गेल्या तासात ${n} अहवाल`,
+    stale:"20 मिनिटांपेक्षा जुने, बदललेले असू शकते",
+    thanks:"धन्यवाद! नकाशा अद्यतनित झाला.",locating:"तुमचे लोकेशन शोधत आहे…",noloc:"यासाठी लोकेशनची परवानगी द्या",
+    nofree:"अजून रिकामी जागा नोंदलेली नाही. सर्वात जवळची 'कदाचित' जागा दाखवत आहे.",nothing:"अजून अहवाल नाहीत. पिन दाबून नोंदवा!",
+    onsite:"तुम्ही या जागेजवळ आहात, म्हणून तुमच्या अहवालाला जास्त महत्त्व आहे.",offsite:"तुम्ही या जागेपासून दूर आहात, म्हणून तुमच्या अहवालाला कमी महत्त्व आहे.",
+    disc:"ही माहिती नागरिकांच्या अहवालांवर आधारित आहे, अधिकृत नाही. नेहमी जागेवरील NMC / वाहतूक पोलिसांचे फलक पाळा.",
+    foot:n=>`${n} ठिकाणे · सीताबर्डी, धरमपेठ, सदर`,copied:"लिंक कॉपी केली",mlcp:"मल्टी-लेव्हल पार्किंग"}
+};
+const COLORS={green:"#1e9e57",yellow:"#e8a800",red:"#d93a3a",grey:"#8a948e"};
+const GLYPH={green:"✓",yellow:"?",red:"✕",grey:"–"};
+const AREAS=["Sitabuldi","Dharampeth","Sadar"];
+const CENTERS={All:[21.1458,79.0780,12],Sitabuldi:[21.1475,79.0855,16],Dharampeth:[21.1380,79.0640,15],Sadar:[21.1610,79.0830,15]};
+
+let lang=localStorage.getItem("ps_lang")||"en", area="All", spots=[], cur=null, markers={}, myPos=null;
+const t=()=>T[lang];
+const $=id=>document.getElementById(id);
+const client=(()=>{let c=localStorage.getItem("ps_client");if(!c){c=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem("ps_client",c)}return c})();
+
+const map=L.map("map",{zoomControl:false}).setView(CENTERS.All.slice(0,2),CENTERS.All[2]);
+L.control.zoom({position:"topleft"}).addTo(map);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+if(new URLSearchParams(location.search).get("edit")){
+  map.on("click",e=>{const s=`"lat": ${e.latlng.lat.toFixed(5)}, "lng": ${e.latlng.lng.toFixed(5)}`;
+    navigator.clipboard&&navigator.clipboard.writeText(s);toast(s)});
+}
+
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2600)}
+function dist(a,b,c,d){const R=6371000,r=x=>x*Math.PI/180,dl=r(c-a),dg=r(d-b);
+  const h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function getPos(){return new Promise(res=>{if(!navigator.geolocation)return res(null);
+  navigator.geolocation.getCurrentPosition(p=>{myPos={lat:p.coords.latitude,lng:p.coords.longitude};res(myPos)},()=>res(null),{enableHighAccuracy:true,timeout:8000,maximumAge:30000})})}
+
+function icon(s){
+  const stale=s.color!=="grey"&&!s.fresh?" stale":"", k=s.kind==="mlcp"?" mlcp":"";
+  return L.divIcon({className:"",iconSize:[34,34],iconAnchor:s.kind==="mlcp"?[17,17]:[8,34],
+    html:`<div class="pin${stale}${k}" style="background:${COLORS[s.color]}"><b>${s.kind==="mlcp"?"P":GLYPH[s.color]}</b></div>`});
+}
+function render(){
+  Object.values(markers).forEach(m=>map.removeLayer(m));markers={};
+  spots.filter(s=>area==="All"||s.area===area).forEach(s=>{
+    const m=L.marker([s.lat,s.lng],{icon:icon(s)}).addTo(map).on("click",()=>openSheet(s.id));
+    markers[s.id]=m;
+  });
+  $("foot").textContent=t().foot(spots.length);
+  if(cur)fillSheet();
+}
+async function load(){
+  try{const r=await fetch("/api/spots");const j=await r.json();spots=j.spots;render()}catch(e){}
+}
+function ago(ts){return Math.max(0,Math.round((Date.now()/1000-ts)/60))}
+function fillSheet(){
+  const s=spots.find(x=>x.id===cur);if(!s)return;
+  $("s-name").textContent=s.name;
+  $("s-area").textContent=s.area+(s.kind==="mlcp"?" · "+t().mlcp:"");
+  const st=$("s-status");st.className="status "+s.color;
+  st.innerHTML=`<span class="dot" style="background:${COLORS[s.color]}"></span>${t()["s"+s.color]}`;
+  $("s-meta").textContent=s.updated?t().updated(ago(s.updated),s.reports)+(s.fresh?"":" · "+t().stale):"";
+  $("s-note").textContent=s.note;
+  $("s-ask").textContent=t().ask;
+  document.querySelectorAll(".btns button").forEach(b=>b.textContent=t()[b.dataset.v]);
+  $("s-nav").textContent="➜ "+t().navigate;
+  $("s-nav").href=`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`;
+  $("s-disc").textContent=t().disc;
+}
+function openSheet(id){cur=id;fillSheet();$("sheet").classList.add("open");const s=spots.find(x=>x.id===id);map.panTo([s.lat,s.lng])}
+$("close").onclick=()=>{$("sheet").classList.remove("open");cur=null};
+map.on("click",()=>{if(!new URLSearchParams(location.search).get("edit")){$("sheet").classList.remove("open");cur=null}});
+
+document.querySelectorAll(".btns button").forEach(b=>b.onclick=async()=>{
+  const s=spots.find(x=>x.id===cur);if(!s)return;
+  document.querySelectorAll(".btns button").forEach(x=>x.disabled=true);
+  const p=await getPos();
+  const onsite=!!p&&dist(p.lat,p.lng,s.lat,s.lng)<=300;
+  try{
+    const r=await fetch("/api/report",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({spot_id:s.id,level:b.dataset.v,client,onsite})});
+    if(r.ok){toast(t().thanks+" "+(onsite?t().onsite:t().offsite));await load()}
+    else{const j=await r.json().catch(()=>({}));toast(j.detail||"Error")}
+  }catch(e){toast("Network error")}
+  document.querySelectorAll(".btns button").forEach(x=>x.disabled=false);
+});
+
+$("nearest").onclick=async()=>{
+  toast(t().locating);const p=await getPos();
+  if(!p){toast(t().noloc);return}
+  const pick=c=>spots.filter(s=>s.color===c).sort((a,b)=>dist(p.lat,p.lng,a.lat,a.lng)-dist(p.lat,p.lng,b.lat,b.lng))[0];
+  let s=pick("green");
+  if(!s){s=pick("yellow");if(s)toast(t().nofree)}
+  if(!s){toast(t().nothing);return}
+  map.flyTo([s.lat,s.lng],17);openSheet(s.id);
+};
+$("share").onclick=async()=>{
+  const url=location.origin;
+  if(navigator.share){try{await navigator.share({title:"ParkSetu Nagpur",url});return}catch(e){}}
+  try{await navigator.clipboard.writeText(url);toast(t().copied)}catch(e){toast(url)}
+};
+
+function buildUI(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+  $("tag").textContent=t().tag;
+  $("areas").innerHTML=["All",...AREAS].map(a=>`<button class="chip${a===area?" on":""}" data-a="${a}">${a==="All"?t().all:a}</button>`).join("");
+  $("areas").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{area=c.dataset.a;const v=CENTERS[area];map.flyTo(v.slice(0,2),v[2]);buildUI();render()});
+  $("legend").innerHTML=["green","yellow","red","grey"].map(c=>`<span><i class="dot" style="background:${COLORS[c]}"></i>${t()[c]}</span>`).join("");
+  $("nearest").textContent="📍 "+t().nearest;
+  $("share").textContent="🔗 "+t().share;
+  $("foot").textContent=t().foot(spots.length);
+  if(cur)fillSheet();
+}
+document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem("ps_lang",lang);buildUI()});
+buildUI();load();setInterval(load,30000);
+</script>
+</body>
+</html>

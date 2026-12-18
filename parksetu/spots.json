@@ -1,0 +1,202 @@
+[
+ {
+  "id": "sit-mlcp",
+  "name": "Sitabuldi Multi-Level Parking (MLCP)",
+  "area": "Sitabuldi",
+  "lat": 21.1466,
+  "lng": 79.0868,
+  "kind": "mlcp",
+  "note": "Smart City automated facility; reported capacity 240 two-wheelers and 22 cars (May 2025)",
+  "approx": true
+ },
+ {
+  "id": "sit-01",
+  "name": "Side lane near Super Market",
+  "area": "Sitabuldi",
+  "lat": 21.1472,
+  "lng": 79.0861,
+  "kind": "lane",
+  "note": "Lane feeding Sitabuldi Main Road near Super Market",
+  "approx": true
+ },
+ {
+  "id": "sit-02",
+  "name": "Side lane near Variety Square",
+  "area": "Sitabuldi",
+  "lat": 21.1479,
+  "lng": 79.0849,
+  "kind": "lane",
+  "note": "Connector near Variety Square",
+  "approx": true
+ },
+ {
+  "id": "sit-03",
+  "name": "Side lane near Munje Square",
+  "area": "Sitabuldi",
+  "lat": 21.1469,
+  "lng": 79.0897,
+  "kind": "lane",
+  "note": "Connector near Munje Square",
+  "approx": true
+ },
+ {
+  "id": "sit-04",
+  "name": "Side lane towards Jhansi Rani Square",
+  "area": "Sitabuldi",
+  "lat": 21.1491,
+  "lng": 79.082,
+  "kind": "lane",
+  "note": "Connector on the Jhansi Rani Square side",
+  "approx": true
+ },
+ {
+  "id": "sit-05",
+  "name": "Lane off LIC Square approach",
+  "area": "Sitabuldi",
+  "lat": 21.1486,
+  "lng": 79.0838,
+  "kind": "lane",
+  "note": "Access lane on LIC Square to Variety Square corridor",
+  "approx": true
+ },
+ {
+  "id": "sit-06",
+  "name": "Back lane behind main road shops",
+  "area": "Sitabuldi",
+  "lat": 21.146,
+  "lng": 79.0879,
+  "kind": "lane",
+  "note": "Rear access lane to Sitabuldi market spine",
+  "approx": true
+ },
+ {
+  "id": "dha-01",
+  "name": "Side lane near Dharampeth College",
+  "area": "Dharampeth",
+  "lat": 21.1411,
+  "lng": 79.0693,
+  "kind": "lane",
+  "note": "Short connector near Dharampeth College",
+  "approx": true
+ },
+ {
+  "id": "dha-02",
+  "name": "Side lane near Shankar Nagar Square",
+  "area": "Dharampeth",
+  "lat": 21.1342,
+  "lng": 79.064,
+  "kind": "lane",
+  "note": "Connector near Shankar Nagar",
+  "approx": true
+ },
+ {
+  "id": "dha-03",
+  "name": "Side lane near Bajaj Nagar Square",
+  "area": "Dharampeth",
+  "lat": 21.1308,
+  "lng": 79.0622,
+  "kind": "lane",
+  "note": "Connector near Bajaj Nagar",
+  "approx": true
+ },
+ {
+  "id": "dha-04",
+  "name": "Side lane near Gokulpeth market",
+  "area": "Dharampeth",
+  "lat": 21.1372,
+  "lng": 79.0612,
+  "kind": "lane",
+  "note": "Connector near Gokulpeth commercial front",
+  "approx": true
+ },
+ {
+  "id": "dha-05",
+  "name": "Side lane near Mate Square",
+  "area": "Dharampeth",
+  "lat": 21.1368,
+  "lng": 79.0588,
+  "kind": "lane",
+  "note": "Connector near Mate Square",
+  "approx": true
+ },
+ {
+  "id": "dha-06",
+  "name": "Lane near IT Park Road",
+  "area": "Dharampeth",
+  "lat": 21.1396,
+  "lng": 79.0705,
+  "kind": "lane",
+  "note": "Connector near IT Park Road",
+  "approx": true
+ },
+ {
+  "id": "dha-07",
+  "name": "Lane near Panchsheel Square",
+  "area": "Dharampeth",
+  "lat": 21.1462,
+  "lng": 79.069,
+  "kind": "lane",
+  "note": "Connector near Panchsheel Square",
+  "approx": true
+ },
+ {
+  "id": "sad-01",
+  "name": "Side lane off Mount Road (north)",
+  "area": "Sadar",
+  "lat": 21.1649,
+  "lng": 79.0826,
+  "kind": "lane",
+  "note": "Access lane serving Mount Road shops",
+  "approx": true
+ },
+ {
+  "id": "sad-02",
+  "name": "Side lane off Mount Road (middle)",
+  "area": "Sadar",
+  "lat": 21.1632,
+  "lng": 79.0831,
+  "kind": "lane",
+  "note": "Access lane serving Mount Road shops",
+  "approx": true
+ },
+ {
+  "id": "sad-03",
+  "name": "Side lane off Mount Road (south)",
+  "area": "Sadar",
+  "lat": 21.1612,
+  "lng": 79.0838,
+  "kind": "lane",
+  "note": "Access lane near the Sadar approach",
+  "approx": true
+ },
+ {
+  "id": "sad-04",
+  "name": "Lane near LIC / RBI Square approach",
+  "area": "Sadar",
+  "lat": 21.153,
+  "lng": 79.0832,
+  "kind": "lane",
+  "note": "Connector on the LIC to RBI Square approach",
+  "approx": true
+ },
+ {
+  "id": "sad-05",
+  "name": "Back lane behind Sadar market",
+  "area": "Sadar",
+  "lat": 21.164,
+  "lng": 79.081,
+  "kind": "lane",
+  "note": "Rear access lane",
+  "approx": true
+ },
+ {
+  "id": "sad-06",
+  "name": "Lane near Sadar main chowk",
+  "area": "Sadar",
+  "lat": 21.1622,
+  "lng": 79.0849,
+  "kind": "lane",
+  "note": "Connector near Sadar main chowk",
+  "approx": true
+ }
+]
