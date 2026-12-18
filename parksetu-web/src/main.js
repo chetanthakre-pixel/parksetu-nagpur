@@ -30,6 +30,9 @@ const supabase = isConfigured() ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) 
 const deviceId = getOrCreateDeviceId();
 
 let currentLang = getSavedLang();
+let currentTheme =
+  localStorage.getItem('parksetu_theme') ||
+  (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 let allPlaces = [];
 let activeArea = 'All';
 let carOnly = false;
@@ -570,6 +573,10 @@ document.getElementById('impact-close').addEventListener('click', () =>
   elImpactModal.classList.add('hidden')
 );
 
+document.getElementById('btn-theme').addEventListener('click', () => {
+  applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+});
+
 document.getElementById('btn-about').addEventListener('click', () =>
   elAboutModal.classList.remove('hidden')
 );
@@ -579,6 +586,16 @@ document.getElementById('about-close').addEventListener('click', () =>
 document.getElementById('about-ok').addEventListener('click', () =>
   elAboutModal.classList.add('hidden')
 );
+
+function applyTheme(theme) {
+  currentTheme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  localStorage.setItem('parksetu_theme', currentTheme);
+  const btn = document.getElementById('btn-theme');
+  if (btn) btn.textContent = currentTheme === 'dark' ? '☀' : '☾';
+}
+
+applyTheme(currentTheme);
 
 // Apply initial language
 applyLanguage(currentLang);

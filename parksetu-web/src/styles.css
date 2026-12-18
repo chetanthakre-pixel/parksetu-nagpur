@@ -7,11 +7,23 @@
   --muted: #444444;
   --border: #000000;
   --soft: #f3f3f3;
+  --inv-bg: #000000;
+  --inv-fg: #ffffff;
 
   --green: #15803d;
   --yellow: #ca8a04;
   --red: #dc2626;
   --grey: #737373;
+}
+
+html[data-theme='dark'] {
+  --bg: #000000;
+  --fg: #ffffff;
+  --muted: #b3b3b3;
+  --border: #ffffff;
+  --soft: #1a1a1a;
+  --inv-bg: #ffffff;
+  --inv-fg: #000000;
 }
 
 * {
@@ -821,6 +833,81 @@ body {
   font-size: 12px;
   font-weight: 700;
   text-align: center;
+}
+
+html[data-theme='dark'] .topbar {
+  border-bottom: 1.5px solid #ffffff;
+}
+
+html[data-theme='dark'] .filter-bar,
+html[data-theme='dark'] .legend {
+  background: var(--bg);
+  border-bottom-color: var(--border);
+}
+
+html[data-theme='dark'] .filter-chip,
+html[data-theme='dark'] .cta-secondary,
+html[data-theme='dark'] .sheet,
+html[data-theme='dark'] .close-btn,
+html[data-theme='dark'] .report-btn,
+html[data-theme='dark'] .bw-btn,
+html[data-theme='dark'] .nearest-card,
+html[data-theme='dark'] .nearest-actions .open-btn,
+html[data-theme='dark'] .modal-card,
+html[data-theme='dark'] .copy-link-btn,
+html[data-theme='dark'] .field-input {
+  background: var(--bg);
+  color: var(--fg);
+  border-color: var(--border);
+}
+
+html[data-theme='dark'] .filter-chip.active,
+html[data-theme='dark'] .cta-primary,
+html[data-theme='dark'] .nav-link,
+html[data-theme='dark'] .nearest-actions .nav-btn,
+html[data-theme='dark'] .feedback,
+html[data-theme='dark'] .report-btn:active {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border-color: var(--inv-bg);
+}
+
+html[data-theme='dark'] .bw-chip,
+html[data-theme='dark'] .disclaimer,
+html[data-theme='dark'] .about-problem {
+  background: var(--soft);
+  color: var(--fg);
+  border-color: var(--border);
+}
+
+html[data-theme='dark'] .sheet-handle {
+  background: var(--fg);
+}
+
+html[data-theme='dark'] .stat-box,
+html[data-theme='dark'] .dist-badge,
+html[data-theme='dark'] .activity-block,
+html[data-theme='dark'] .about-footer,
+html[data-theme='dark'] .dot,
+html[data-theme='dark'] .status-chip,
+html[data-theme='dark'] .custom-pin {
+  border-color: var(--border);
+}
+
+html[data-theme='dark'] .freshness-track {
+  background: #262626;
+}
+
+html[data-theme='dark'] .freshness-bar {
+  background: #a3a3a3;
+}
+
+html[data-theme='dark'] .leaflet-tile-pane.bw-fallback {
+  filter: grayscale(100%) invert(100%) contrast(1.05);
+}
+
+html[data-theme='dark'] #map {
+  background: #121212;
 }
 
 /* Toast */
