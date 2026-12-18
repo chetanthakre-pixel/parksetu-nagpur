@@ -805,13 +805,22 @@ body {
 }
 
 .about-lines {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   padding-left: 0;
   list-style: none;
   display: grid;
   gap: 10px;
   font-size: 13px;
   line-height: 1.4;
+}
+
+.about-footer {
+  margin: 0 0 12px;
+  padding-top: 8px;
+  border-top: 1px solid #000000;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
 }
 
 /* Toast */

@@ -86,15 +86,16 @@ export const TRANSLATIONS = {
     aboutProblemBody:
       'Main streets in Sitabuldi, Dharampeth & Sadar choke with kerbside parking while legal side lanes a few metres away sit empty because drivers cannot see or trust them.',
     aboutHowTitle: 'How to Use (for Judges & Drivers):',
-    about1Title: '1. Find free lanes:',
+    about1Title: '1. Crowd-reported data:',
     about1Body:
-      'Tap any pin (Green = 2W+4W, Yellow = 2W only, Red = Full) or tap "Find free side lane near me" for the 3 nearest options + walking directions.',
-    about2Title: '2. Report in 1 tap (data from drivers like you):',
+      'Live lane colours come from drivers like you tapping once when they park.',
+    about2Title: '2. Not an official guarantee:',
     about2Body:
-      'Tap a pin (or "Parked here?") and press one status button. Live updates sync across open tabs in real time; repeat spam is blocked for 10 min.',
-    about3Title: '3. QR-ready & trustworthy:',
+      'Follow signs on site; this is not an official parking guarantee.',
+    about3Title: '3. 45-minute expiry rule:',
     about3Body:
-      'Each lane has a shareable ?place= QR link, legal status tag, and 45-min expiry. Crowd-reported — always follow signs on site.',
+      'Reports expire after 45 minutes and pins return to grey when info is old.',
+    aboutFooter: 'Pilot: Sitabuldi, Dharampeth, Sadar',
     aboutOk: 'Got it',
   },
   hi: {
@@ -193,15 +194,16 @@ export const TRANSLATIONS = {
     aboutProblemBody:
       'सीताबर्डी, धरमपेठ और सदर की मुख्य सड़कों पर पार्किंग से जाम लगता है, जबकि कुछ मीटर दूर वैध साइड लेन खाली रहती हैं क्योंकि ड्राइवर उन्हें देख या उन पर भरोसा नहीं कर पाते।',
     aboutHowTitle: 'उपयोग कैसे करें (जजों और ड्राइवरों के लिए):',
-    about1Title: '1. खाली लेन खोजें:',
+    about1Title: '1. ड्राइवरों द्वारा रिपोर्ट किया गया डेटा:',
     about1Body:
-      'किसी भी पिन पर टैप करें (हरा = 2W+4W, पीला = सिर्फ 2W, लाल = भरा) या पास की 3 खाली लेन देखने के लिए नीचे बटन दबाएं।',
-    about2Title: '2. 1 टैप में रिपोर्ट करें:',
+      'लाइव रंग आप जैसे ड्राइवरों की 1-टैप रिपोर्ट से आते हैं।',
+    about2Title: '2. आधिकारिक गारंटी नहीं:',
     about2Body:
-      'पिन टैप कर स्थिति चुनें — यह डेटा आप जैसे ड्राइवरों से आता है और सभी टैब में तुरंत अपडेट होता है (10 मिनट एंटी-स्पैम लॉक के साथ)।',
-    about3Title: '3. QR-तैयार और भरोसेमंद:',
+      'मौके पर साइन बोर्ड का पालन करें; यह आधिकारिक पार्किंग गारंटी नहीं है।',
+    about3Title: '3. 45-मिनट की समय-सीमा:',
     about3Body:
-      'हर लेन का ?place= QR लिंक, वैधता टैग और 45 मिनट की समय-सीमा है। मौके पर साइन बोर्ड का पालन करें।',
+      '45 मिनट बाद रिपोर्ट समाप्त हो जाती है और पिन ग्रे हो जाता है।',
+    aboutFooter: 'पायलट: सीताबर्डी, धरमपेठ, सदर',
     aboutOk: 'समझ गया',
   },
   mr: {
@@ -288,15 +290,16 @@ export const TRANSLATIONS = {
     aboutProblemBody:
       'सीताबर्डी, धरमपेठ आणि सदरच्या मुख्य रस्त्यांवर पार्किंगमुळे वाहतूक कोंडी होते, तर काही मीटरवरील कायदेशीर साइड लेन रिकाम्या राहतात कारण चालकांना त्या दिसत नाहीत किंवा विश्वास वाटत नाही.',
     aboutHowTitle: 'कसे वापरावे (परीक्षक आणि चालकांसाठी):',
-    about1Title: '1. मोकळी लेन शोधा:',
+    about1Title: '1. चालकांनी दिलेला डेटा:',
     about1Body:
-      'कोणत्याही पिनवर टॅप करा (हिरवा = 2W+4W, पिवळा = फक्त 2W, लाल = भरलेले) किंवा जवळच्या 3 मोकळ्या लेनसाठी बटण दाबा.',
-    about2Title: '2. 1 टॅपमध्ये अहवाल द्या:',
+      'लाइव्ह रंग तुमच्यासारख्या चालकांच्या 1-टॅप अहवालातून येतात.',
+    about2Title: '2. अधिकृत हमी नाही:',
     about2Body:
-      'पिन टॅप करून स्थिती निवडा — हा डेटा तुमच्यासारख्या चालकांकडून येतो आणि सर्व टॅबमध्ये लगेच अपडेट होतो (10 मिनिटे अँटी-स्पॅम लॉकसह).',
-    about3Title: '3. QR-सज्ज आणि विश्वासार्ह:',
+      'जागेवरच्या फलकांचे पालन करा; ही अधिकृत पार्किंगची हमी नाही.',
+    about3Title: '3. 45-मिनिटांची मुदत:',
     about3Body:
-      'प्रत्येक लेनची ?place= QR लिंक, कायदेशीर टॅग आणि 45 मिनिटांची मुदत आहे. जागेवरच्या फलकांचे पालन करा.',
+      '45 मिनिटांनंतर अहवाल जुना होतो आणि पिन राखाडी होतो.',
+    aboutFooter: 'पायलट: सीताबर्डी, धरमपेठ, सदर',
     aboutOk: 'समजले',
   },
 };
