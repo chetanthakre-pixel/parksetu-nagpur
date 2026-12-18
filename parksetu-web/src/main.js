@@ -84,13 +84,28 @@ function applyLanguage(lang) {
   }
 }
 
-// Initialize monochrome Leaflet map (CartoDB Positron)
+// Initialize monochrome Leaflet map (CartoDB Positron with OSM grayscale fallback)
 const map = L.map('map', { zoomControl: false }).setView(SITABULDI_CENTER, 15);
 L.control.zoom({ position: 'topright' }).addTo(map);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+const cartoLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
   maxZoom: 19,
   attribution: '&copy; OpenStreetMap &copy; CARTO',
 }).addTo(map);
+
+let fallbackActive = false;
+cartoLayer.on('tileerror', () => {
+  if (fallbackActive) return;
+  fallbackActive = true;
+  map.removeLayer(cartoLayer);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors',
+  }).addTo(map);
+  map.getPane('tilePane')?.classList.add('bw-fallback');
+});
+
+setTimeout(() => map.invalidateSize(), 150);
+window.addEventListener('resize', () => map.invalidateSize());
 
 markersLayer = L.layerGroup().addTo(map);
 
